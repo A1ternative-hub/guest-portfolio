@@ -29,7 +29,7 @@ npm run optimize:images
 ## Live deployment
 
 - **GitHub Pages:** https://a1ternative-hub.github.io/guest-portfolio/ (repo: https://github.com/A1ternative-hub/guest-portfolio)
-- **Intended custom domain:** `guest.is-a.dev` — registration is pending a human-submitted PR because is-a.dev does not accept AI-generated PRs. Step-by-step instructions and the ready-to-paste files live in [`domain-submission/`](./domain-submission/README.md).
+- **Custom domain:** not active. `guest.is-a.dev` is available, but is-a.dev auto-closes agent/AI-submitted PRs — [PR #67104](https://github.com/is-a-dev/register/pull/67104) passed the repository checks and was then denied by their AI-generated PR filter (`reason: ai generated pr`). Registering `guest.is-a.dev` requires a PR submitted directly by a human account. The prepared JSON and template remain in [`domain-submission/`](./domain-submission/README.md).
 
 Pushing to `main` triggers `.github/workflows/deploy.yml`, which installs, builds and deploys `dist/` to GitHub Pages. The build uses `base: './'`, so the same output works at a root domain as well as under a sub-path.
 

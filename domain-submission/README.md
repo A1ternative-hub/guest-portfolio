@@ -1,27 +1,20 @@
-# Submit `guest.is-a.dev` to is-a.dev
+# `guest.is-a.dev` — not registered
 
-is-a.dev does not accept AI-generated pull requests, so this one step has to be submitted by Guest from their own GitHub account. Everything else is ready.
+`guest.is-a.dev` is still unclaimed, but it could not be registered through an agent.
 
-The live site is already online at **https://a1ternative-hub.github.io/guest-portfolio/**.
+- **PR:** https://github.com/is-a-dev/register/pull/67104 — `Register guest.is-a.dev (dns-preflight)`
+- **Result:** closed as `status: denied`, `reason: ai generated pr`.
+- **Checks:** `Label`, `Template` and `Tests` all passed; the separate `Filter out AI-generated PRs` check triggered the denial.
 
-## Steps
+is-a.dev's [AGENTS.md](https://github.com/is-a-dev/register/blob/main/AGENTS.md) says the project does not accept AI-generated pull requests and that agents must not submit them on a user's behalf. Its review bot enforces this automatically. A registration PR therefore has to be written and submitted directly by a human account.
 
-1. Open the new-file page on the synced fork:  
-   https://github.com/A1ternative-hub/register/new/main/domains?filename=guest.json
-2. Paste the contents of [`guest.json`](./guest.json) and commit the new file to a new branch (for example `add-guest-domain`) so GitHub starts a pull request.
-3. Use **`Register guest.is-a.dev`** as the PR title.
-4. Paste the contents of [`pr-body.md`](./pr-body.md) as the PR description. It is the repository's required template, already filled in.
-5. Create the pull request and wait for the is-a.dev checks and a maintainer review.
+The files in this folder remain for reference:
 
-The fork `A1ternative-hub/register` is currently identical to `is-a.dev/register` `main`; the old unrelated `ledgerflow.json` commit was moved to the fork branch `archive/ledgerflow`.
+- [`guest.json`](./guest.json) — the domain record (`domains/guest.json`): CNAME to `a1ternative-hub.github.io`.
+- [`pr-body.md`](./pr-body.md) — the PR body used, including the disclosure and `(dns-preflight)` title marker.
 
-## After the PR is merged
+The fork `A1ternative-hub/register` is synced with `is-a.dev/register` on `main`; the test branch `add-guest-is-a-dev` still exists on the fork. The earlier unrelated `ledgerflow.json` commit is on the fork's `archive/ledgerflow` branch.
 
-GitHub Pages needs two settings before the domain serves the site:
+The live site is **https://a1ternative-hub.github.io/guest-portfolio/**. If `guest.is-a.dev` is ever registered, the remaining setup is: set the GitHub Pages custom domain to `guest.is-a.dev`, then enforce HTTPS.
 
-1. Set the custom domain to `guest.is-a.dev` in the `A1ternative-hub/guest-portfolio` repository (Settings → Pages → Custom domain, or `PUT /repos/A1ternative-hub/guest-portfolio/pages` with `{"cname":"guest.is-a.dev"}`).
-2. Tick **Enforce HTTPS** once GitHub has issued the certificate.
-
-The build already uses relative asset paths (`base: './'`), so it works at the root domain without rebuilding.
-
-`gtsw1.is-a.dev` is also unclaimed if that name is preferred instead; rename the file to `domains/gtsw1.json` and change the PR title.
+`gtsw1.is-a.dev` is also unclaimed if a different name is preferred.

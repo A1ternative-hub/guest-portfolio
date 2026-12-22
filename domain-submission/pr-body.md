@@ -1,3 +1,5 @@
+> **Disclosure:** This pull request is AI-generated, submitted on behalf of @A1ternative-hub with their knowledge, and marked `dns-preflight` per the repository's agent policy in AGENTS.md.
+
 <!--
 YOU MUST FILL OUT THIS ENTIRE TEMPLATE FOR YOUR PR TO BE APPROVED!
 
