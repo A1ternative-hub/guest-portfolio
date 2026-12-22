@@ -27,10 +27,9 @@ export function About() {
           <div className="about__content">
             <Reveal>
               <p className="about__lede">
-                I’m <strong>Guest</strong> — I make software that answers the instant you touch it. Most days that
-                means rebuilding a piece of Android until it moves right; some days it means writing <em>Luau</em> or
-                tuning the same spring for the hundredth time. I like the point where an interface stops feeling like
-                software.
+                I’m <strong>Guest</strong>, an independent developer. I build LSPosed modules for Samsung phones and
+                write Luau scripts in private. ColorCC, a ColorOS-style control centre for One UI, is my public project,
+                and I share module updates and test builds in Colored Modules on Telegram.
               </p>
             </Reveal>
 

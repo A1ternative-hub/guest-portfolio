@@ -51,7 +51,7 @@ For a temporary public link without an account, `vite preview` accepts proxy hos
 | **01 · Selected work** | ColorCC case card: real metrics, three fanned ColorCC screenshots, primary “Read the case study” button, latest release download (`v1.4`) and GitHub link. Each phone opens the case-study modal at the matching gallery tab. The card tilts toward the pointer, its screenshot phones lift and its stat cells respond to hover. |
 | **02 · Community** | Colored Modules Telegram promo (`@coloredmodules`): channel stats, join/preview buttons and an *explicitly illustrative* feed preview of channel topics. The feed card tilts slightly with the pointer and posts lift on hover. |
 | **03 · Luau** | Honest “private builds” section: Luau exploit scripting since 2024, no public repos yet, with an illustrative code window labelled as not a real script. A highlight drifts down the lines while the editor is in view (hover pauses it), and the editor has a pointer spotlight and terminal caret. |
-| **04 · About** | A first-person lede with a short pull quote, a three-row timeline (2024 → today) and a guns.lol-style **live Discord card** (avatar, decoration, display name, username, clan tag, member-since). The card tilts toward the pointer with a spotlight; avatar, verified badge and clan badge animate on hover. |
+| **04 · About** | A first-person lede with a short pull quote, a three-row timeline (2024 → today) and a guns.lol-style **live Discord card** (avatar, display name, username, clan tag, member-since). The card tilts toward the pointer with a spotlight; avatar, verified badge and clan badge animate on hover. |
 | **Contact + footer** | Single contact hub: “DM @Guestoss”, “Join Colored Modules”, plus a click-to-copy Discord strip and GitHub link. The panel tilts toward the pointer, its glow and three glass tiles parallax, the copy sits under a spotlight, and the footer’s giant “GUEST” wordmark follows the pointer with a sheen. |
 
 The case-study modal (opened from the work card) contains the full ColorCC story, gallery tabs, feature list, requirements, setup steps, every official release APK with size/date/downloads, source & sharing notes, the disclaimer and a final download CTA. It traps focus, closes on Escape / backdrop / button, locks page scroll and restores focus to whatever opened it. Gallery tabs support arrow keys, Home and End.
@@ -72,8 +72,8 @@ Everything content-related lives in **`src/data/portfolio.ts`**:
 
 - `SNAPSHOT_DATE` — the date shown next to every statistic
 - `sections`, `sectionIds` — chapter ids, numbers, labels and nav labels
-- `profile` — name, role, handles, URLs, avatar fallback, `discordAvatar`, `discordDecoration`, typewriter phrases, copyright
-- `discordAccount` — live Discord identity used by the About Discord card: `id` (`938854770670706718`), `username` (`gtsw1`), `displayName` (`Guest`), `memberSince`, `clanTag`, `clanGuildId`, `clanBadge`, `decorationAsset`, plus immutable snapshot fields (`avatarHash`, `bannerColor`, `accentColor`, `clanBadgeUrl`, `decorationUrl`, `createdAt`) used as the fallback
+- `profile` — name, role, handles, URLs, avatar fallback, `discordAvatar`, typewriter phrases, copyright
+- `discordAccount` — Discord identity used by the About Discord card: `id` (`938854770670706718`), `username` (`gtsw1`), `displayName` (`Guest`), `memberSince`, `clanTag`, `clanGuildId` and `clanBadge`, used as the fallback snapshot when the live lookup is unavailable
 - `focusAreas`, `marqueeItems` — focus cards (each with its `href` chapter link) and marquee topics
 - `github`, `telegram`, `luau` — links, counts, channel stats and copy (channel description lives once at `telegram` level; feed topics are illustrative only)
 - `gallery` — the three ColorCC screenshots, titles, descriptions and labels used by the hero, work card and modal
@@ -95,11 +95,8 @@ public/assets/colorcc/editor.webp       738w screenshot
 public/assets/profile/guest-avatar.webp
 public/assets/profile/colored-modules.webp
 public/assets/profile/discord-avatar.webp     live avatar snapshot (fallback + OG)
-public/assets/profile/discord-decoration.webp avatar decoration snapshot (optimised from Discord)
 public/assets/og-image.jpg              1200×630 social card
 ```
-
-Discord serves its avatar decoration as a ~1.9 MB PNG for any requested size, so `DiscordCard` uses the bundled WebP when the live decoration asset id matches the snapshot, and only falls back to the CDN URL if the decoration changes.
 
 To regenerate the ColorCC images from the original PNG/JPEG exports (from the ColorCC repo and GitHub profile README), copy them back into `public/assets/colorcc/` as `banner.png`, `logo.png`, `panel.png`, `player.png`, `editor.png` and into `public/assets/profile/` as `guest-avatar.jpeg`, `colored-modules.jpg`, then run:
 
@@ -113,9 +110,9 @@ Delete the original raster files from `public/` afterwards so they are not shipp
 
 The Discord card in **04 · About** is pulled live from Discord user ID **938854770670706718** (`gtsw1`):
 
-- `useDiscordProfile()` in `src/components/DiscordCard.tsx` fetches `https://japi.rest/discord/v1/user/938854770670706718` on mount and refreshes every 60 seconds (9 s timeout). It reads the live avatar hash, global display name, avatar decoration asset, clan tag/badge, accent colour and `createdAt` (shown as “Discord member since Feb 2022”).
+- `useDiscordProfile()` in `src/components/DiscordCard.tsx` fetches `https://japi.rest/discord/v1/user/938854770670706718` on mount and refreshes every 60 seconds (9 s timeout). It reads the live avatar, global display name, clan tag/badge, banner colour and `createdAt` (shown as “Discord member since Feb 2022”).
 - Set `VITE_DISCORD_USER_ID` in `.env.local` to override the ID without editing code.
-- If the API is unreachable, the card falls back silently to the bundled snapshot (avatar, decoration, clan tag, member since) and keeps the same layout — the hint under the card only claims “live” while the request is succeeding.
+- If the API is unreachable, the card falls back silently to the bundled snapshot (avatar, clan tag, member since) and keeps the same layout — the hint under the card only claims “live” while the request is succeeding.
 - **Online presence** (online/idle/dnd dot, custom status, Spotify or activity line) is optional: `useLanyard()` calls `https://api.lanyard.rest/v1/users/938854770670706718` only if you want real presence. Lanyard only returns data for users who have joined the Lanyard Discord server, so with the current account it returns 404 and the card shows “Profile synced” instead of a status. Presence is never fabricated.
 - `japi.rest` is a third-party API; if it changes or rate-limits, the snapshot keeps the card working. Update the snapshot fields in `discordAccount` when you want the fallback to match a new profile.
 

@@ -36,7 +36,6 @@ export const profile = {
   },
   avatar: './assets/profile/guest-avatar.webp',
   discordAvatar: './assets/profile/discord-avatar.webp',
-  discordDecoration: './assets/profile/discord-decoration.webp',
   copyright: '© 2026 Guest. All rights reserved.',
   typewriter: [
     'Main Developer · ColorCC',
@@ -59,7 +58,6 @@ export const discordAccount = {
   clanTag: 'P4P',
   clanGuildId: '1536496058018963546',
   clanBadge: 'b1dc33d557c4d3c9db80ac12762f5b9f',
-  decorationAsset: 'a_6849a20e97b279bd835ed5526597196e',
 }
 
 /**
@@ -448,8 +446,6 @@ export const luau = {
   status: 'Private builds · nothing public yet',
   intro:
     'It’s a separate craft from my Android work: a different runtime, smaller tools and code tuned until the timing disappears.',
-  note:
-    'When a build is ready to go public, it will land on GitHub and right here. Until then this space stays honest — no placeholder projects, no fake downloads.',
 }
 
 /* Palette lives in styles/tokens.css: near-black, soft white, one periwinkle accent. */

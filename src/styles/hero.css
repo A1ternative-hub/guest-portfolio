@@ -289,7 +289,8 @@
   position: absolute;
   inset: 0;
   z-index: 2;
-  transform-style: preserve-3d;
+  /* Keep this flat: preserve-3d causes Chromium to drop hover on the card and
+     phone while they animate inside the tilted stage. */
   will-change: transform;
 }
 
@@ -784,17 +785,6 @@
 @keyframes star-spin {
   to {
     transform: rotate(360deg);
-  }
-}
-@keyframes deco-breathe {
-  0%,
-  100% {
-    transform: translate(-50%, -50%) scale(1);
-    opacity: 0.92;
-  }
-  50% {
-    transform: translate(-50%, -53%) scale(1.035);
-    opacity: 1;
   }
 }
 @keyframes pulse-soft {

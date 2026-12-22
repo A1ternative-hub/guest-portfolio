@@ -25,7 +25,6 @@ interface JapiProfile {
   defaultAvatarURL?: string | null
   banner_color?: string | null
   accent_color?: number | null
-  avatar_decoration_data?: { asset?: string | null } | null
   clan?: { identity_guild_id?: string; identity_enabled?: boolean; tag?: string | null; badge?: string | null } | null
   createdAt?: string | null
 }
@@ -40,7 +39,7 @@ const statusLabels: Record<DiscordStatus, string> = {
 const DISCORD_ID =
   ((import.meta.env.VITE_DISCORD_USER_ID as string | undefined) || discordAccount.id).trim()
 
-/** Live Discord profile (avatar, decoration, clan tag, name) from japi.rest. */
+/** Live Discord profile (avatar, clan tag, name) from japi.rest. */
 function useDiscordProfile() {
   const [data, setData] = useState<JapiProfile | null>(null)
   const [state, setState] = useState<SyncState>('loading')
@@ -148,16 +147,6 @@ export function DiscordCard() {
     : null
   const avatarSrc = liveAvatar || profile.discordAvatar
 
-  // Discord serves decoration presets as ~1.9 MB PNGs whatever size you ask
-  // for, so the bundled WebP mirrors the live asset unless it has changed.
-  const liveDecorationAsset = live ? data.avatar_decoration_data?.asset ?? null : discordAccount.decorationAsset
-  const decorationSrc =
-    liveDecorationAsset === null
-      ? null
-      : liveDecorationAsset === discordAccount.decorationAsset
-        ? profile.discordDecoration
-        : `https://cdn.discordapp.com/avatar-decoration-presets/${liveDecorationAsset}.png?size=160&passthrough=true`
-
   const clanTag = live ? (data.clan?.identity_enabled && data.clan.tag ? data.clan.tag : null) : discordAccount.clanTag
   const clanBadgeSrc = live
     ? data.clan?.identity_enabled && data.clan.identity_guild_id && data.clan.badge
@@ -226,7 +215,7 @@ export function DiscordCard() {
       </div>
 
       <div className="dcard__body">
-        <div className={`dcard__avatar-wrap ${decorationSrc ? 'has-decoration' : ''}`}>
+        <div className="dcard__avatar-wrap">
           <span className="dcard__avatar-ring" aria-hidden="true" />
           <img
             className="dcard__avatar"
@@ -240,25 +229,6 @@ export function DiscordCard() {
               event.currentTarget.src = profile.discordAvatar
             }}
           />
-          {decorationSrc ? (
-            <img
-              className="dcard__avatar-decoration"
-              src={decorationSrc}
-              alt=""
-              width={150}
-              height={150}
-              draggable={false}
-              loading="lazy"
-              decoding="async"
-              aria-hidden="true"
-              onError={(event) => {
-                /* If the live preset fails, fall back to the bundled copy. */
-                if (!event.currentTarget.src.includes('discord-decoration')) {
-                  event.currentTarget.src = profile.discordDecoration
-                }
-              }}
-            />
-          ) : null}
           <span className="dcard__dev-badge">DEV</span>
         </div>
 

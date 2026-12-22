@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type PointerEvent, type ReactNode } from 'react'
 import { useInView, useReducedMotion } from 'motion/react'
-import { ArrowUpRight, Info, LockKeyhole } from 'lucide-react'
+import { ArrowUpRight, LockKeyhole } from 'lucide-react'
 import { luau, profile } from '../data/portfolio'
 import { Reveal } from './ui/Reveal'
 import { SectionIntro } from './ui/SectionIntro'
@@ -77,11 +77,6 @@ export function Luau() {
             </span>
 
             <p className="luau__intro">{luau.intro}</p>
-
-            <p className="luau__note">
-              <Info size={17} strokeWidth={2.1} aria-hidden="true" />
-              <span>{luau.note}</span>
-            </p>
 
             <div className="luau__actions">
               <Magnetic>

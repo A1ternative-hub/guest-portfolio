@@ -296,21 +296,6 @@
   box-shadow: 0 14px 30px oklch(0.03 0.02 282 / 0.5);
   user-select: none;
 }
-.dcard__avatar-decoration {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  z-index: 3;
-  width: 158%;
-  height: 158%;
-  max-width: none;
-  transform: translate(-50%, -50%);
-  pointer-events: none;
-  user-select: none;
-  filter: drop-shadow(0 6px 14px oklch(0.03 0.02 282 / 0.45));
-  animation: deco-breathe 5.6s ease-in-out infinite;
-  will-change: transform;
-}
 .dcard__dev-badge {
   position: absolute;
   left: 50%;
@@ -558,20 +543,6 @@
 }
 .about__lede strong {
   font-weight: 620;
-}
-.about__lede em {
-  padding-right: 0.05em;
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 400;
-  font-size: 1.1em;
-  letter-spacing: -0.015em;
-  background: var(--grad-text);
-  background-size: 220% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: text-shimmer 11s ease-in-out infinite alternate;
 }
 
 .about__quote {
