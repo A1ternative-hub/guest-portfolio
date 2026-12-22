@@ -26,6 +26,13 @@ npm run preview    # serve dist/ at http://localhost:4173
 npm run optimize:images
 ```
 
+## Live deployment
+
+- **GitHub Pages:** https://a1ternative-hub.github.io/guest-portfolio/ (repo: https://github.com/A1ternative-hub/guest-portfolio)
+- **Intended custom domain:** `guest.is-a.dev` — registration is pending a human-submitted PR because is-a.dev does not accept AI-generated PRs. Step-by-step instructions and the ready-to-paste files live in [`domain-submission/`](./domain-submission/README.md).
+
+Pushing to `main` triggers `.github/workflows/deploy.yml`, which installs, builds and deploys `dist/` to GitHub Pages. The build uses `base: './'`, so the same output works at a root domain as well as under a sub-path.
+
 Deploy by uploading the contents of `dist/` to any static host (GitHub Pages, Cloudflare Pages, Netlify, Vercel, nginx…). There is no router or backend — every link is either a hash anchor or an external URL — so no rewrite rules are needed.
 
 For a temporary public link without an account, `vite preview` accepts proxy hosts ending in `.trycloudflare.com` and `.tunnelmole.net` (see `preview.allowedHosts` in `vite.config.ts`), for example `cloudflared tunnel --url http://127.0.0.1:4173` or `npx tunnelmole 4173`. A tunnel only lives as long as its process; use a static host for a permanent URL.
