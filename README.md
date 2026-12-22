@@ -28,18 +28,16 @@ npm run optimize:images
 
 ## Live deployment
 
-- **Custom domain:** `guest.devs.surf` (registered at Devs.Surf, attached to GitHub Pages). It is currently served over **HTTP** at http://guest.devs.surf/.
-- **HTTPS:** blocked. GitHub Pages `https_certificate.state` is `bad_authz` and **Enforce HTTPS** is unavailable, so https://guest.devs.surf/ presents GitHub's `*.github.io` certificate. `devs.surf` is not on the [Public Suffix List](https://publicsuffix.org/), so all `*.devs.surf` subdomains share Let's Encrypt's 50-new-certificates-per-7-days limit; the same GitHub Pages failure was reported for another `*.devs.surf` site in December 2026. Removing and re-adding the custom domain, lowering the DNS TTL to 60 s, and waiting out DNS caches did not clear it.
-- **Repository:** https://github.com/A1ternative-hub/guest-portfolio — **GitHub Pages project URL:** https://a1ternative-hub.github.io/guest-portfolio/ (redirects to the custom domain).
-- **DNS:** one `CNAME` record at Devs.Surf: `@` → `a1ternative-hub.github.io` (TTL 60). The old parked `CNAME @ → devs.surf` was removed.
+- **Primary URL:** https://guest.devs.surf/ — hosted on **Vercel** (project `guest-portfolio`, team `alterhubs-projects`). The Vercel default URL https://guest-portfolio.vercel.app/ serves the same build.
+- **HTTPS:** live. The certificate is issued by Google Trust Services (CN `guest.devs.surf`, valid 22 Dec 2026 – 22 Mar 2027) and Vercel sends `Strict-Transport-Security` with a two-year max-age. `http://guest.devs.surf/` returns `308 Permanent Redirect` to HTTPS. GitHub Pages certificate provisioning had been stuck in `bad_authz` on this subdomain; hosting on Vercel with its own certificate resolved it.
+- **DNS:** at Devs.Surf, `CNAME @ → 39710af370947039.vercel-dns-017.com` (TTL 60) plus `TXT _vercel → vc-domain-verify=guest.devs.surf,7b117ba69b0e18535b02` (TTL 60). Devs.Surf publishes that TXT in the parent `devs.surf` zone as `_vercel.devs.surf`, which is the record Vercel checks for ownership. The old parked CNAME and the GitHub Pages CNAME were removed.
+- **Repository:** https://github.com/A1ternative-hub/guest-portfolio — **GitHub Pages fallback:** https://a1ternative-hub.github.io/guest-portfolio/ (HTTPS; the custom domain was removed from Pages so it no longer serves a broken certificate).
 - **HTML metadata:** canonical, `og:url`, `og:image` and `twitter:image` point at `https://guest.devs.surf/`.
 - **is-a.dev:** earlier fallback, not used. [PR #67104](https://github.com/is-a-dev/register/pull/67104) was auto-denied by their AI-generated PR filter and human-submitted [PR #67109](https://github.com/is-a-dev/register/pull/67109) was closed on 22 Dec 2026; see [`domain-submission/`](./domain-submission/README.md).
 
-Possible HTTPS fixes are hosting the same `dist/` on a provider that issues its own edge certificate outside the shared `devs.surf` Let's Encrypt bucket (for example Cloudflare Pages), or using a domain that has its own Let's Encrypt quota (such as a registered domain or a PSL-listed free subdomain provider). GitHub Pages also says certificate provisioning will retry automatically, but that has not succeeded.
+Pushing to `main` triggers `.github/workflows/deploy.yml`, which installs, builds and deploys `dist/` to the GitHub Pages fallback. Vercel production deploys are manual for now (`vercel --prod` from `portfolio/`); the Vercel GitHub app is not installed on the repository yet, so pushes do not deploy to Vercel automatically. The build uses `base: './'`, so the same output works at a root domain as well as under a sub-path.
 
-Pushing to `main` triggers `.github/workflows/deploy.yml`, which installs, builds and deploys `dist/` to GitHub Pages. The build uses `base: './'`, so the same output works at a root domain as well as under a sub-path.
-
-Deploy by uploading the contents of `dist/` to any static host (GitHub Pages, Cloudflare Pages, Netlify, Vercel, nginx…). There is no router or backend — every link is either a hash anchor or an external URL — so no rewrite rules are needed.
+`dist/` is a static bundle — every link is either a hash anchor or an external URL — so there is no router or backend and no rewrite rules are needed on any static host.
 
 For a temporary public link without an account, `vite preview` accepts proxy hosts ending in `.trycloudflare.com` and `.tunnelmole.net` (see `preview.allowedHosts` in `vite.config.ts`), for example `cloudflared tunnel --url http://127.0.0.1:4173` or `npx tunnelmole 4173`. A tunnel only lives as long as its process; use a static host for a permanent URL.
 
