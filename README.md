@@ -28,8 +28,14 @@ npm run optimize:images
 
 ## Live deployment
 
-- **GitHub Pages:** https://a1ternative-hub.github.io/guest-portfolio/ (repo: https://github.com/A1ternative-hub/guest-portfolio)
-- **Custom domain:** not active. `guest.is-a.dev` is available, but is-a.dev auto-closes agent/AI-submitted PRs — [PR #67104](https://github.com/is-a-dev/register/pull/67104) passed the repository checks and was then denied by their AI-generated PR filter (`reason: ai generated pr`). Registering `guest.is-a.dev` requires a PR submitted directly by a human account. The prepared JSON and template remain in [`domain-submission/`](./domain-submission/README.md).
+- **Custom domain:** `guest.devs.surf` (registered at Devs.Surf, attached to GitHub Pages). It is currently served over **HTTP** at http://guest.devs.surf/.
+- **HTTPS:** blocked. GitHub Pages `https_certificate.state` is `bad_authz` and **Enforce HTTPS** is unavailable, so https://guest.devs.surf/ presents GitHub's `*.github.io` certificate. `devs.surf` is not on the [Public Suffix List](https://publicsuffix.org/), so all `*.devs.surf` subdomains share Let's Encrypt's 50-new-certificates-per-7-days limit; the same GitHub Pages failure was reported for another `*.devs.surf` site in December 2026. Removing and re-adding the custom domain, lowering the DNS TTL to 60 s, and waiting out DNS caches did not clear it.
+- **Repository:** https://github.com/A1ternative-hub/guest-portfolio — **GitHub Pages project URL:** https://a1ternative-hub.github.io/guest-portfolio/ (redirects to the custom domain).
+- **DNS:** one `CNAME` record at Devs.Surf: `@` → `a1ternative-hub.github.io` (TTL 60). The old parked `CNAME @ → devs.surf` was removed.
+- **HTML metadata:** canonical, `og:url`, `og:image` and `twitter:image` point at `https://guest.devs.surf/`.
+- **is-a.dev:** earlier fallback, not used. [PR #67104](https://github.com/is-a-dev/register/pull/67104) was auto-denied by their AI-generated PR filter and human-submitted [PR #67109](https://github.com/is-a-dev/register/pull/67109) was closed on 22 Dec 2026; see [`domain-submission/`](./domain-submission/README.md).
+
+Possible HTTPS fixes are hosting the same `dist/` on a provider that issues its own edge certificate outside the shared `devs.surf` Let's Encrypt bucket (for example Cloudflare Pages), or using a domain that has its own Let's Encrypt quota (such as a registered domain or a PSL-listed free subdomain provider). GitHub Pages also says certificate provisioning will retry automatically, but that has not succeeded.
 
 Pushing to `main` triggers `.github/workflows/deploy.yml`, which installs, builds and deploys `dist/` to GitHub Pages. The build uses `base: './'`, so the same output works at a root domain as well as under a sub-path.
 
