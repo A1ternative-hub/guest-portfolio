@@ -1,0 +1,445 @@
+/* ==========================================================================
+   Finale CTA + footer
+   ========================================================================== */
+
+.contact {
+  position: relative;
+  padding-top: clamp(36px, 5vw, 72px);
+  padding-bottom: clamp(48px, 6vw, 84px);
+}
+
+.contact__panel {
+  --nx: 0;
+  --ny: 0;
+  --mx: 50%;
+  --my: 30%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: clamp(44px, 7vw, 108px) clamp(20px, 5vw, 80px);
+  overflow: hidden;
+  border-radius: clamp(28px, 4vw, 52px);
+  border-color: var(--line-2);
+  background: linear-gradient(160deg, oklch(0.23 0.034 282 / 0.76), oklch(0.14 0.02 282 / 0.62));
+  box-shadow:
+    0 52px 124px oklch(0.03 0.02 282 / 0.62),
+    inset 0 1px 0 oklch(1 0 0 / 0.14);
+  text-align: center;
+  transform: perspective(1600px) rotateX(calc(var(--ny) * -0.55deg)) rotateY(calc(var(--nx) * 0.65deg));
+  transition:
+    transform 0.6s var(--ease-out),
+    border-color 0.3s ease,
+    box-shadow 0.5s ease;
+  will-change: transform;
+}
+.contact__panel:hover {
+  border-color: var(--line-3);
+  box-shadow:
+    0 58px 132px oklch(0.03 0.02 282 / 0.66),
+    0 0 90px color-mix(in oklab, var(--accent-1) 10%, transparent),
+    inset 0 1px 0 oklch(1 0 0 / 0.15);
+}
+
+.contact__glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(50% 72% at 16% 0%, color-mix(in oklab, var(--accent-1) 26%, transparent), transparent 66%),
+    radial-gradient(48% 66% at 86% 6%, color-mix(in oklab, var(--accent-3) 28%, transparent), transparent 66%),
+    radial-gradient(62% 62% at 50% 114%, color-mix(in oklab, var(--accent-2) 20%, transparent), transparent 68%);
+  opacity: 0.88;
+  translate: calc(var(--nx) * -14px) calc(var(--ny) * -10px);
+  transition: translate 0.6s var(--ease-out);
+}
+
+.contact__spot {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(
+    560px circle at var(--mx) var(--my),
+    color-mix(in oklab, var(--accent-1) 15%, transparent),
+    transparent 66%
+  );
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.contact__panel:hover .contact__spot {
+  opacity: 1;
+}
+
+.contact__tiles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.contact-tile {
+  position: absolute;
+  border-radius: 24px;
+  border: 1px solid oklch(1 0 0 / 0.17);
+  background: linear-gradient(150deg, oklch(1 0 0 / 0.13), oklch(1 0 0 / 0.03));
+  box-shadow:
+    inset 0 1px 0 oklch(1 0 0 / 0.24),
+    0 22px 44px oklch(0.03 0.02 282 / 0.3);
+  -webkit-backdrop-filter: blur(10px) saturate(140%);
+  backdrop-filter: blur(10px) saturate(140%);
+  will-change: transform, translate;
+  transition:
+    translate 0.55s var(--ease-out),
+    border-color 0.3s ease,
+    background-color 0.3s ease;
+}
+.contact-tile--a {
+  left: 6%;
+  top: 18%;
+  width: 116px;
+  height: 116px;
+  animation: tile-a 8s ease-in-out infinite alternate;
+}
+.contact__panel:hover .contact-tile--a {
+  translate: calc(var(--nx) * -22px) calc(var(--ny) * -16px);
+  border-color: color-mix(in oklab, var(--accent-1) 40%, transparent);
+}
+.contact-tile--b {
+  right: 8%;
+  top: 16%;
+  width: 86px;
+  height: 86px;
+  border-radius: 50%;
+  background: linear-gradient(150deg, color-mix(in oklab, var(--accent-3) 40%, oklch(1 0 0 / 0.16)), oklch(1 0 0 / 0.04));
+  animation: tile-b 7s ease-in-out infinite alternate;
+}
+.contact__panel:hover .contact-tile--b {
+  translate: calc(var(--nx) * 18px) calc(var(--ny) * -14px);
+}
+.contact-tile--c {
+  right: 12%;
+  bottom: 15%;
+  width: 142px;
+  height: 56px;
+  border-radius: 20px;
+  background: linear-gradient(150deg, color-mix(in oklab, var(--accent-1) 34%, oklch(1 0 0 / 0.14)), oklch(1 0 0 / 0.04));
+  animation: tile-c 9s ease-in-out infinite alternate;
+}
+.contact__panel:hover .contact-tile--c {
+  translate: calc(var(--nx) * -12px) calc(var(--ny) * 14px);
+}
+@keyframes tile-a {
+  from {
+    transform: rotate(-15deg) translateY(0);
+  }
+  to {
+    transform: rotate(-9deg) translateY(-16px);
+  }
+}
+@keyframes tile-b {
+  from {
+    transform: translateY(0) scale(1);
+  }
+  to {
+    transform: translateY(14px) scale(1.06);
+  }
+}
+@keyframes tile-c {
+  from {
+    transform: rotate(11deg) translateY(0);
+  }
+  to {
+    transform: rotate(6deg) translateY(-12px);
+  }
+}
+
+.contact__kicker {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px 9px;
+  max-width: 100%;
+  padding: 8px 14px 8px 12px;
+  border-radius: 99px;
+  border: 1px solid var(--line-2);
+  background: oklch(0.1 0.02 282 / 0.46);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  line-height: 1.45;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+.contact__kicker > span:last-child {
+  min-width: 0;
+  text-wrap: balance;
+}
+
+.contact__panel h2 {
+  position: relative;
+  z-index: 2;
+  max-width: 14ch;
+  margin-top: clamp(18px, 2.4vw, 28px);
+  font-size: clamp(2.75rem, 6.8vw, 6.8rem);
+  font-weight: 560;
+  line-height: 0.92;
+  letter-spacing: -0.06em;
+  text-wrap: balance;
+}
+.contact__panel h2 em {
+  padding-right: 0.07em;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.09em;
+  letter-spacing: -0.02em;
+  background: var(--grad-text);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: text-shimmer 11s ease-in-out infinite alternate;
+}
+
+.contact__desc {
+  position: relative;
+  z-index: 2;
+  max-width: 39rem;
+  margin-top: clamp(18px, 2.2vw, 26px);
+  color: var(--ink-2);
+  font-size: clamp(0.98rem, 1.15vw, 1.08rem);
+  line-height: 1.68;
+  text-wrap: pretty;
+}
+
+.contact__actions {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin-top: clamp(26px, 3vw, 38px);
+}
+
+/* Inline channel strip — GitHub link + click-to-copy Discord */
+.contact__channels {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: clamp(18px, 2.2vw, 26px);
+}
+.contact-channel {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 6px 12px 6px 8px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: oklch(0.1 0.02 282 / 0.42);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  color: inherit;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform 0.35s var(--ease-out),
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.35s ease;
+}
+.contact-channel:hover {
+  transform: translateY(-2px);
+  border-color: var(--line-3);
+  background: oklch(1 0 0 / 0.075);
+  box-shadow: 0 12px 28px oklch(0.03 0.02 282 / 0.35);
+}
+.contact-channel__icon {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  flex: none;
+  border-radius: 10px;
+  border: 1px solid color-mix(in oklab, var(--accent-1) 30%, transparent);
+  background: color-mix(in oklab, var(--accent-1) 11%, transparent);
+  color: var(--accent-2);
+  transition:
+    transform 0.4s var(--ease-spring),
+    background-color 0.25s ease;
+}
+.contact-channel:hover .contact-channel__icon {
+  transform: rotate(-6deg) scale(1.05);
+  background: color-mix(in oklab, var(--accent-1) 18%, transparent);
+}
+.contact-channel__text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+  line-height: 1.2;
+}
+.contact-channel__text small {
+  font-family: var(--font-mono);
+  font-size: 0.5rem;
+  font-weight: 500;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.contact-channel__text strong {
+  color: var(--ink);
+  font-size: 0.8rem;
+  font-weight: 570;
+  letter-spacing: -0.012em;
+  white-space: nowrap;
+}
+.contact-channel__arrow {
+  flex: none;
+  margin-left: 2px;
+  color: var(--ink-3);
+  transition:
+    transform 0.3s var(--ease-out),
+    color 0.25s ease;
+}
+.contact-channel:hover .contact-channel__arrow {
+  transform: translate(2px, -2px);
+  color: var(--ink);
+}
+.contact-channel__tag {
+  margin-left: 4px;
+  padding: 3px 7px;
+  border-radius: 99px;
+  border: 1px solid var(--line);
+  background: oklch(1 0 0 / 0.04);
+  font-family: var(--font-mono);
+  font-size: 0.5rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  white-space: nowrap;
+  transition:
+    color 0.25s ease,
+    border-color 0.25s ease,
+    background-color 0.25s ease;
+}
+.contact-channel.is-copied {
+  border-color: color-mix(in oklab, var(--accent-2) 46%, transparent);
+  background: color-mix(in oklab, var(--accent-2) 11%, transparent);
+}
+.contact-channel.is-copied .contact-channel__text strong,
+.contact-channel.is-copied .contact-channel__icon,
+.contact-channel.is-copied .contact-channel__tag {
+  color: var(--accent-2);
+}
+.contact-channel.is-copied .contact-channel__tag {
+  border-color: color-mix(in oklab, var(--accent-2) 40%, transparent);
+  background: color-mix(in oklab, var(--accent-2) 12%, transparent);
+}
+
+/* --- Footer --------------------------------------------------------------- */
+
+.footer {
+  position: relative;
+  padding: 28px 0 34px;
+  border-top: 1px solid var(--line);
+  background: oklch(0.085 0.018 282 / 0.5);
+}
+.footer__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  color: var(--ink-3);
+  font-size: 0.76rem;
+}
+.footer__mid {
+  flex: 1;
+  min-width: 0;
+  color: var(--ink-4);
+  text-align: center;
+}
+.footer__top {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 13px;
+  border-radius: 99px;
+  border: 1px solid var(--line-2);
+  background: oklch(1 0 0 / 0.04);
+  color: var(--ink-2);
+  font-size: 0.74rem;
+  font-weight: 540;
+  text-decoration: none;
+  transition:
+    color 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.3s var(--ease-out);
+}
+.footer__top:hover {
+  transform: translateY(-2px);
+  color: var(--ink);
+  border-color: var(--line-3);
+}
+.footer__legal {
+  max-width: 82ch;
+  margin: 18px auto 0;
+  color: var(--ink-4);
+  font-size: 0.68rem;
+  line-height: 1.65;
+  text-align: center;
+  text-wrap: pretty;
+}
+
+/* --- Giant living wordmark ------------------------------------------------ */
+
+.footer__mark {
+  --fmx: 0.5;
+  position: relative;
+  margin-top: 6px;
+  overflow: hidden;
+  padding-block: clamp(8px, 1.4vw, 20px);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  user-select: none;
+}
+.footer__mark span {
+  display: block;
+  font-size: clamp(6.4rem, 23vw, 21rem);
+  font-weight: 680;
+  line-height: 0.78;
+  letter-spacing: -0.075em;
+  text-align: center;
+  white-space: nowrap;
+  background: linear-gradient(
+    100deg,
+    oklch(1 0 0 / 0.16) 0%,
+    oklch(1 0 0 / 0.16) 38%,
+    var(--accent-2) 46%,
+    var(--accent-1) 54%,
+    oklch(1 0 0 / 0.16) 62%,
+    oklch(1 0 0 / 0.16) 100%
+  );
+  background-size: 220% 100%;
+  background-position: calc((1 - var(--fmx)) * 100%) 50%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  transform: translate3d(calc((var(--fmx) - 0.5) * 18px), 0, 0);
+  transition:
+    background-position 0.28s ease-out,
+    transform 0.6s var(--ease-out);
+  will-change: background-position, transform;
+}

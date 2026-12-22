@@ -1,0 +1,407 @@
+/* ==========================================================================
+   01 · Selected work
+   ========================================================================== */
+
+.work {
+  padding-top: clamp(74px, 8vw, 112px);
+}
+
+.case-card {
+  --nx: 0;
+  --ny: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr);
+  gap: clamp(20px, 3vw, 48px);
+  min-height: 660px;
+  padding: clamp(24px, 3.6vw, 52px);
+  overflow: hidden;
+  border-radius: var(--r-xl);
+  background: linear-gradient(150deg, oklch(0.22 0.035 282 / 0.66), oklch(0.14 0.028 282 / 0.52));
+  transform: perspective(1600px) rotateX(calc(var(--ny) * -0.9deg)) rotateY(calc(var(--nx) * 1.1deg));
+  transition:
+    transform 0.55s var(--ease-out),
+    border-color 0.3s ease,
+    box-shadow 0.5s var(--ease-out);
+  will-change: transform;
+}
+.case-card:hover {
+  border-color: var(--line-2);
+  box-shadow:
+    0 52px 112px oklch(0.03 0.02 282 / 0.58),
+    inset 0 1px 0 oklch(1 0 0 / 0.12);
+}
+
+.case-card__aurora {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(48% 55% at 82% 24%, color-mix(in oklab, var(--accent-3) 30%, transparent), transparent 65%),
+    radial-gradient(45% 50% at 96% 88%, color-mix(in oklab, var(--accent-1) 26%, transparent), transparent 65%),
+    radial-gradient(40% 45% at 50% 105%, color-mix(in oklab, var(--accent-2) 14%, transparent), transparent 65%);
+  opacity: 0.85;
+  translate: calc(var(--nx) * -10px) calc(var(--ny) * -8px);
+  transition: translate 0.4s ease-out;
+}
+
+.case-card__spot {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    520px circle at var(--mx, 50%) var(--my, 30%),
+    color-mix(in oklab, var(--accent-1) 14%, transparent),
+    transparent 62%
+  );
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.case-card:hover .case-card__spot {
+  opacity: 1;
+}
+
+.case-card__copy {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  min-width: 0;
+}
+
+.case-card__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  margin-bottom: clamp(22px, 2.6vw, 34px);
+}
+
+.case-card__app {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.case-card__app img {
+  width: 54px;
+  height: 54px;
+  flex: none;
+  border-radius: 16px;
+  box-shadow:
+    0 12px 28px oklch(0.04 0.02 282 / 0.5),
+    0 0 0 1px oklch(1 0 0 / 0.12);
+}
+.case-card__app > div {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 7px;
+}
+.case-card__app-name {
+  font-size: 0.8rem;
+  font-weight: 520;
+  letter-spacing: -0.01em;
+  color: var(--ink-2);
+}
+
+.case-card__index {
+  padding-top: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  color: var(--ink-4);
+  white-space: nowrap;
+}
+
+.case-card__title {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: clamp(3.4rem, 6.4vw, 6.1rem);
+  font-weight: 560;
+  line-height: 0.86;
+  letter-spacing: -0.065em;
+  background: var(--grad-text);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.case-card__title span {
+  width: fit-content;
+  padding-right: 0.08em;
+  margin-top: 0.08em;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 0.62em;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  background: linear-gradient(100deg, var(--ink) 10%, var(--ink-2) 92%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.case-card__lede {
+  max-width: 32rem;
+  margin-top: clamp(18px, 2vw, 26px);
+  color: var(--ink-2);
+  font-size: clamp(0.98rem, 1.1vw, 1.06rem);
+  line-height: 1.68;
+  text-wrap: pretty;
+}
+
+.case-card__points {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: clamp(20px, 2.2vw, 28px);
+}
+.case-card__points li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  color: var(--ink-2);
+  font-size: 0.92rem;
+  line-height: 1.58;
+  transition: transform 0.35s var(--ease-out);
+}
+.case-card__points li:hover {
+  transform: translateX(5px);
+}
+.case-card__points strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+.case-card__points li:hover strong {
+  color: var(--accent-2);
+}
+.point-dot {
+  width: 8px;
+  height: 8px;
+  flex: none;
+  margin-top: 7px;
+  border-radius: 50%;
+  background: var(--accent-1);
+  box-shadow: 0 0 12px color-mix(in oklab, var(--accent-1) 60%, transparent);
+  transition: transform 0.35s var(--ease-spring);
+}
+.case-card__points li:hover .point-dot {
+  transform: scale(1.55);
+}
+.point-dot--soft {
+  background: var(--accent-3);
+  box-shadow: 0 0 12px color-mix(in oklab, var(--accent-3) 60%, transparent);
+}
+.point-dot--bright {
+  background: var(--accent-2);
+  box-shadow: 0 0 12px color-mix(in oklab, var(--accent-2) 60%, transparent);
+}
+
+.case-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px;
+  margin-top: clamp(24px, 2.8vw, 34px);
+}
+
+.case-card__metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, auto));
+  justify-content: start;
+  gap: clamp(16px, 2.4vw, 34px);
+  width: 100%;
+  margin-top: clamp(26px, 3vw, 38px);
+  padding-top: clamp(18px, 2vw, 24px);
+  border-top: 1px solid var(--line);
+}
+.case-card__metrics > div {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 5px;
+  min-width: 0;
+}
+.case-card__metrics dd {
+  font-size: clamp(1.35rem, 1.9vw, 1.8rem);
+  font-weight: 560;
+  line-height: 1;
+  letter-spacing: -0.045em;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  transition:
+    color 0.25s ease,
+    transform 0.35s var(--ease-out);
+}
+.case-card__metrics > div:hover dd {
+  color: var(--accent-2);
+  transform: translateY(-2px);
+}
+.case-card__metrics dt {
+  font-size: 0.72rem;
+  line-height: 1.25;
+  color: var(--ink-3);
+  white-space: nowrap;
+}
+
+/* --- Case stage with three fanned phones --------------------------------- */
+
+.case-card__stage {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  padding-top: 8px;
+}
+
+.case-card__stage::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 48%;
+  width: min(88%, 500px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 34% 34%, color-mix(in oklab, var(--accent-1) 42%, transparent), transparent 58%),
+    radial-gradient(circle at 70% 62%, color-mix(in oklab, var(--accent-3) 44%, transparent), transparent 58%),
+    radial-gradient(circle at 52% 84%, color-mix(in oklab, var(--accent-2) 26%, transparent), transparent 56%);
+  filter: blur(26px);
+  opacity: 0.8;
+  pointer-events: none;
+}
+
+.case-screens {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 26px 0 10px;
+}
+
+.case-phone {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: clamp(122px, 12.6vw, 172px);
+  flex: none;
+  color: inherit;
+  cursor: pointer;
+  outline-offset: 6px;
+  will-change: transform;
+  -webkit-tap-highlight-color: transparent;
+}
+.case-phone--0 {
+  z-index: 2;
+  margin-top: 30px;
+}
+.case-phone--1 {
+  z-index: 3;
+  margin: 0 clamp(-36px, -2.4vw, -18px);
+  margin-top: -10px;
+}
+.case-phone--2 {
+  z-index: 2;
+  margin-top: 30px;
+}
+
+.case-phone__frame {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 738 / 1600;
+  padding: 5px;
+  overflow: hidden;
+  border-radius: 30px;
+  background: linear-gradient(150deg, oklch(0.34 0.03 282) 0%, oklch(0.09 0.016 282) 44%, oklch(0.2 0.035 282) 100%);
+  box-shadow:
+    0 38px 70px oklch(0.03 0.02 282 / 0.64),
+    0 0 0 1px oklch(1 0 0 / 0.16),
+    inset 0 0 0 1px oklch(1 0 0 / 0.08);
+  transition: box-shadow 0.4s var(--ease-out);
+}
+.case-phone__frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  border-radius: 25px;
+  background: oklch(0.09 0.016 282);
+  user-select: none;
+}
+.case-phone__glare {
+  position: absolute;
+  inset: 5px;
+  border-radius: 25px;
+  background: linear-gradient(118deg, transparent 26%, oklch(1 0 0 / 0.14) 43%, transparent 57%);
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+.case-phone:hover .case-phone__frame,
+.case-phone:focus-visible .case-phone__frame {
+  box-shadow:
+    0 44px 80px oklch(0.03 0.02 282 / 0.7),
+    0 0 0 1px color-mix(in oklab, var(--accent-1) 46%, transparent),
+    0 0 46px color-mix(in oklab, var(--accent-1) 26%, transparent);
+}
+
+.case-phone__caption {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  margin-top: 13px;
+  text-align: center;
+  white-space: nowrap;
+}
+.case-phone__caption b {
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+.case-phone__caption span {
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.case-card__hint {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: clamp(14px, 2vw, 26px);
+  padding: 8px 14px;
+  border-radius: 99px;
+  border: 1px solid var(--line);
+  background: oklch(0.12 0.024 282 / 0.55);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+.case-card__hint-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-2);
+  box-shadow: 0 0 10px var(--accent-2);
+}

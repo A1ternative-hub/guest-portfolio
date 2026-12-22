@@ -1,0 +1,281 @@
+/* ==========================================================================
+   What I do — three lanes of work, each a doorway to its chapter
+   ========================================================================== */
+
+.focus {
+  position: relative;
+  padding-top: clamp(72px, 8.5vw, 118px);
+  padding-bottom: clamp(18px, 2.6vw, 36px);
+}
+
+.focus__head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+  gap: 16px clamp(24px, 5vw, 88px);
+  align-items: end;
+  margin-bottom: clamp(30px, 3.8vw, 52px);
+}
+.focus__head > :first-child {
+  grid-column: 1 / -1;
+}
+.focus__line {
+  display: inline-block;
+  width: 34px;
+  height: 1px;
+  background: linear-gradient(90deg, var(--accent-1), transparent);
+}
+.focus__title {
+  font-size: clamp(2.3rem, 4.5vw, 4.15rem);
+  font-weight: 540;
+  line-height: 0.96;
+  letter-spacing: -0.055em;
+  text-wrap: balance;
+}
+.focus__title em {
+  padding-right: 0.06em;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.06em;
+  letter-spacing: -0.025em;
+  background: var(--grad-text);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: text-shimmer 11s ease-in-out infinite alternate;
+}
+.focus__desc {
+  max-width: 29rem;
+  padding-bottom: 7px;
+  color: var(--ink-2);
+  font-size: clamp(0.97rem, 1.1vw, 1.05rem);
+  line-height: 1.68;
+  text-wrap: pretty;
+}
+
+.focus__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(14px, 1.6vw, 22px);
+}
+.focus__grid > * {
+  min-width: 0;
+  display: flex;
+}
+
+.focus-card {
+  --mx: 50%;
+  --my: 0%;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 28px;
+  background: linear-gradient(160deg, oklch(0.2 0.022 282 / 0.64), oklch(0.135 0.018 282 / 0.54));
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.45s var(--ease-out);
+  will-change: transform;
+}
+.focus-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    420px circle at var(--mx) var(--my),
+    color-mix(in oklab, var(--accent-1) 17%, transparent),
+    transparent 62%
+  );
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+.focus-card:hover,
+.focus-card:focus-within {
+  border-color: var(--line-2);
+  box-shadow:
+    0 38px 84px oklch(0.03 0.02 282 / 0.55),
+    0 0 0 1px color-mix(in oklab, var(--accent-1) 14%, transparent),
+    inset 0 1px 0 oklch(1 0 0 / 0.14);
+}
+.focus-card:hover::before,
+.focus-card:focus-within::before {
+  opacity: 1;
+}
+
+.focus-card__link {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  padding: clamp(20px, 2.4vw, 30px);
+  border-radius: inherit;
+  color: inherit;
+  text-decoration: none;
+  outline-offset: -4px;
+}
+
+.focus-card__link > *:not(.focus-card__glow):not(.focus-card__ring) {
+  position: relative;
+  z-index: 1;
+}
+.focus-card__link > .focus-card__ring {
+  position: absolute;
+  right: -56px;
+  top: -56px;
+  z-index: 0;
+  width: 170px;
+  height: 170px;
+  border-radius: 50%;
+  border: 1px dashed oklch(1 0 0 / 0.13);
+  pointer-events: none;
+  transition:
+    transform 0.7s var(--ease-out),
+    border-color 0.3s ease;
+}
+.focus-card__ring::after {
+  content: '';
+  position: absolute;
+  left: 16px;
+  bottom: 18px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent-1);
+  box-shadow: 0 0 12px var(--accent-1);
+}
+.focus-card:hover .focus-card__ring,
+.focus-card:focus-within .focus-card__ring {
+  transform: rotate(42deg) scale(1.05);
+  border-color: color-mix(in oklab, var(--accent-1) 38%, transparent);
+}
+
+.focus-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin-bottom: clamp(28px, 3.6vw, 46px);
+}
+.focus-card__num {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  color: var(--ink-4);
+  transition: color 0.3s ease;
+}
+.focus-card:hover .focus-card__num {
+  color: var(--accent-2);
+}
+.focus-card__icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  border: 1px solid color-mix(in oklab, var(--accent-1) 30%, transparent);
+  background: color-mix(in oklab, var(--accent-1) 10%, transparent);
+  color: var(--accent-2);
+  transition:
+    transform 0.5s var(--ease-spring),
+    background-color 0.3s ease;
+}
+.focus-card:hover .focus-card__icon,
+.focus-card:focus-within .focus-card__icon {
+  transform: translateY(-3px) rotate(-6deg);
+  background: color-mix(in oklab, var(--accent-1) 18%, transparent);
+}
+
+.focus-card__kicker {
+  margin-bottom: 10px;
+  font-size: 0.6rem;
+  letter-spacing: 0.13em;
+  color: var(--accent-1);
+}
+.focus-card h3 {
+  font-size: clamp(1.2rem, 1.62vw, 1.5rem);
+  font-weight: 550;
+  line-height: 1.16;
+  letter-spacing: -0.036em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+.focus-card__link > p {
+  margin-top: 12px;
+  color: var(--ink-2);
+  font-size: 0.89rem;
+  line-height: 1.64;
+  text-wrap: pretty;
+}
+.focus-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 24px;
+}
+.focus-card__tags li {
+  padding: 5px 9px;
+  border-radius: 99px;
+  border: 1px solid var(--line);
+  background: oklch(1 0 0 / 0.025);
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  line-height: 1.25;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  white-space: nowrap;
+  transition:
+    border-color 0.25s ease,
+    color 0.25s ease;
+}
+.focus-card:hover .focus-card__tags li {
+  border-color: var(--line-2);
+  color: var(--ink-2);
+}
+.focus-card__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 16px;
+  font-size: 0.8rem;
+  font-weight: 570;
+  letter-spacing: -0.012em;
+  color: var(--accent-2);
+}
+.focus-card__cta svg {
+  transition: transform 0.35s var(--ease-out);
+}
+.focus-card:hover .focus-card__cta svg,
+.focus-card:focus-within .focus-card__cta svg {
+  transform: translateX(4px);
+}
+
+.focus-card__glow {
+  position: absolute;
+  right: -24%;
+  bottom: -46%;
+  z-index: 0;
+  width: 68%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in oklab, var(--accent-1) 22%, transparent), transparent 66%);
+  filter: blur(14px);
+  opacity: 0.6;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+.focus-card:hover .focus-card__glow,
+.focus-card:focus-within .focus-card__glow {
+  opacity: 1;
+}

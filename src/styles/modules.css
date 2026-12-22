@@ -1,0 +1,436 @@
+/* ==========================================================================
+   04 · Colored Modules — Telegram channel promo
+   ========================================================================== */
+
+.tg {
+  --nx: 0;
+  --ny: 0;
+  --mx: 50%;
+  --my: 30%;
+  display: grid;
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+  gap: clamp(24px, 4vw, 64px);
+  padding: clamp(22px, 3.4vw, 50px);
+  overflow: hidden;
+  border-radius: var(--r-xl);
+  background: linear-gradient(150deg, oklch(0.2 0.03 282 / 0.66), oklch(0.14 0.02 282 / 0.52));
+  transform: perspective(1600px) rotateX(calc(var(--ny) * -0.7deg)) rotateY(calc(var(--nx) * 0.9deg));
+  transition:
+    transform 0.55s var(--ease-out),
+    border-color 0.3s ease,
+    box-shadow 0.5s var(--ease-out);
+  will-change: transform;
+}
+.tg:hover {
+  border-color: var(--line-2);
+  box-shadow:
+    0 48px 104px oklch(0.03 0.02 282 / 0.55),
+    inset 0 1px 0 oklch(1 0 0 / 0.12);
+}
+
+.tg__glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(46% 58% at 0% 0%, color-mix(in oklab, var(--tg-1) 26%, transparent), transparent 66%),
+    radial-gradient(42% 56% at 86% 100%, color-mix(in oklab, var(--accent-3) 20%, transparent), transparent 66%);
+}
+
+.tg__spot {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(
+    520px circle at var(--mx) var(--my),
+    color-mix(in oklab, var(--accent-1) 14%, transparent),
+    transparent 64%
+  );
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.tg:hover .tg__spot {
+  opacity: 1;
+}
+
+.tg__copy {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  min-width: 0;
+}
+
+.tg__identity {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: clamp(16px, 2vw, 22px);
+}
+.tg__avatar-wrap {
+  position: relative;
+  display: block;
+  width: 84px;
+  height: 84px;
+  flex: none;
+  transition: transform 0.55s var(--ease-spring);
+}
+.tg:hover .tg__avatar-wrap {
+  transform: rotate(-4deg) scale(1.04);
+}
+.tg__avatar {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 2px solid oklch(1 0 0 / 0.2);
+  box-shadow:
+    0 16px 36px oklch(0.03 0.02 282 / 0.55),
+    0 0 30px color-mix(in oklab, var(--tg-1) 24%, transparent);
+}
+.tg__badge {
+  position: absolute;
+  right: -3px;
+  bottom: -3px;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 3px solid oklch(0.15 0.022 282);
+  background: linear-gradient(140deg, var(--tg-1), var(--tg-2));
+  color: var(--accent-ink);
+  box-shadow: 0 6px 14px oklch(0.03 0.02 282 / 0.5);
+  transition: transform 0.55s var(--ease-spring);
+}
+.tg:hover .tg__badge {
+  transform: rotate(12deg) scale(1.12);
+}
+.tg__identity h3 {
+  margin-top: 5px;
+  font-size: clamp(1.85rem, 2.9vw, 2.6rem);
+  font-weight: 560;
+  line-height: 1;
+  letter-spacing: -0.05em;
+}
+.tg__handle {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 5px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--accent-1);
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+.tg__handle svg {
+  transition: transform 0.3s var(--ease-out);
+}
+.tg__handle:hover {
+  color: var(--ink);
+}
+.tg__handle:hover svg {
+  transform: translate(2px, -2px);
+}
+
+.tg__stats {
+  display: flex;
+  gap: clamp(18px, 2.6vw, 38px);
+  width: 100%;
+  max-width: 28rem;
+  margin-top: clamp(18px, 2.2vw, 26px);
+  padding-top: clamp(16px, 2vw, 22px);
+  border-top: 1px solid var(--line);
+}
+.tg__stats > div {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 4px;
+  min-width: 0;
+  transition: transform 0.35s var(--ease-out);
+}
+.tg__stats > div:hover {
+  transform: translateY(-3px);
+}
+.tg__stats dd {
+  font-size: clamp(1.35rem, 1.9vw, 1.75rem);
+  font-weight: 580;
+  line-height: 1.05;
+  letter-spacing: -0.045em;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  transition: color 0.25s ease;
+}
+.tg__stats > div:hover dd {
+  color: var(--accent-2);
+}
+.tg__stats dt {
+  font-size: 0.74rem;
+  line-height: 1.25;
+  color: var(--ink-3);
+}
+
+.tg__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: clamp(20px, 2.6vw, 30px);
+}
+.tg__join {
+  background: linear-gradient(110deg, var(--tg-1), var(--tg-2));
+  color: var(--accent-ink);
+  box-shadow:
+    0 14px 36px oklch(0.45 0.14 282 / 0.28),
+    inset 0 1px 0 oklch(1 0 0 / 0.5);
+}
+.tg__join:hover {
+  filter: brightness(1.05) saturate(1.05);
+  box-shadow:
+    0 18px 44px oklch(0.5 0.15 282 / 0.36),
+    inset 0 1px 0 oklch(1 0 0 / 0.6);
+}
+
+.tg__scope {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  max-width: 35rem;
+  margin-top: clamp(16px, 2vw, 22px);
+  padding: 11px 13px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: oklch(1 0 0 / 0.03);
+  color: var(--ink-3);
+  font-size: 0.78rem;
+  line-height: 1.55;
+}
+.tg__scope svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--accent-1);
+}
+.tg__scope strong {
+  color: var(--ink-2);
+  font-weight: 570;
+}
+
+/* --- Illustrative channel feed -------------------------------------------- */
+
+.tg__feed-wrap {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  padding: 22px 6px;
+}
+
+.tg-feed {
+  width: 100%;
+  max-width: 430px;
+  padding: 14px;
+  border-radius: 30px;
+  border: 1px solid var(--line-2);
+  background: linear-gradient(170deg, oklch(0.22 0.032 282 / 0.78), oklch(0.13 0.02 282 / 0.88));
+  box-shadow:
+    0 38px 84px oklch(0.03 0.02 282 / 0.6),
+    inset 0 1px 0 oklch(1 0 0 / 0.14);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
+  transform: rotate(-1.8deg);
+  transition: transform 0.55s var(--ease-out);
+}
+.tg:hover .tg-feed {
+  transform: rotate(0deg) translateY(-4px);
+}
+
+.tg-feed__head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 4px 13px;
+}
+.tg-feed__url {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding-left: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.01em;
+  color: var(--ink-2);
+}
+.tg-feed__channel {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  flex: none;
+  border-radius: 99px;
+  border: 1px solid var(--line);
+  background: oklch(1 0 0 / 0.06);
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+.tg-feed__channel-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--tg-1);
+  box-shadow: 0 0 8px var(--tg-1);
+}
+
+.tg-feed__posts {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.tg-post {
+  --post-tone: var(--tg-1);
+  position: relative;
+  padding: 12px 13px;
+  overflow: hidden;
+  border-radius: 18px;
+  border: 1px solid oklch(1 0 0 / 0.085);
+  background:
+    linear-gradient(120deg, color-mix(in oklab, var(--post-tone) 11%, transparent), transparent 46%),
+    oklch(1 0 0 / 0.05);
+  transition:
+    border-color 0.45s ease,
+    background-color 0.45s ease,
+    transform 0.45s var(--ease-out);
+}
+.tg-post.is-current {
+  border-color: color-mix(in oklab, var(--post-tone) 34%, transparent);
+  transform: translateX(-3px);
+}
+.tg-post[data-tone='soft'] {
+  --post-tone: var(--accent-2);
+}
+.tg-post[data-tone='deep'] {
+  --post-tone: var(--accent-4);
+}
+.tg-post__meta {
+  display: flex;
+  align-items: center;
+  margin-bottom: 7px;
+}
+.tg-post__tag {
+  display: inline-flex;
+  padding: 3px 8px;
+  border-radius: 99px;
+  border: 1px solid color-mix(in oklab, var(--post-tone) 34%, transparent);
+  background: color-mix(in oklab, var(--post-tone) 12%, transparent);
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  font-weight: 500;
+  letter-spacing: 0.09em;
+  line-height: 1.25;
+  text-transform: uppercase;
+  color: var(--post-tone);
+}
+.tg-post > p {
+  font-size: 0.83rem;
+  line-height: 1.55;
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+
+.tg-file {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+  padding: 8px 9px;
+  border-radius: 13px;
+  border: 1px solid var(--line);
+  background: oklch(0.1 0.02 282 / 0.55);
+  color: inherit;
+  text-decoration: none;
+  transition:
+    border-color 0.25s ease,
+    background-color 0.25s ease,
+    transform 0.3s var(--ease-out);
+}
+.tg-file:hover {
+  transform: translateY(-1px);
+  border-color: color-mix(in oklab, var(--tg-1) 42%, transparent);
+  background: oklch(0.12 0.024 282 / 0.7);
+}
+.tg-file__icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex: none;
+  border-radius: 10px;
+  background: color-mix(in oklab, var(--tg-1) 16%, transparent);
+  color: var(--tg-1);
+}
+.tg-file__text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+  line-height: 1.25;
+}
+.tg-file__text strong {
+  font-size: 0.78rem;
+  font-weight: 570;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+.tg-file__text small {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  color: var(--ink-3);
+}
+.tg-file__dl {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  flex: none;
+  border-radius: 50%;
+  background: oklch(1 0 0 / 0.08);
+  color: var(--ink);
+}
+
+.tg-feed__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  padding: 12px 4px 2px;
+  font-family: var(--font-mono);
+  font-size: 0.57rem;
+  letter-spacing: 0.05em;
+  line-height: 1.4;
+  color: var(--ink-4);
+}
+.tg-feed__foot a {
+  color: var(--accent-1);
+  text-decoration: none;
+}
+.tg-feed__foot a:hover {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+

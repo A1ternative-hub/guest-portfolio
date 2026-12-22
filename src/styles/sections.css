@@ -1,0 +1,7 @@
+/* Aggregated section styles (imported after hero.css, before modal.css + responsive.css). */
+@import './focus.css';
+@import './work.css';
+@import './modules.css';
+@import './luau.css';
+@import './about.css';
+@import './contact.css';

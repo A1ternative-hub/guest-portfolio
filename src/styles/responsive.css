@@ -1,0 +1,754 @@
+/* ==========================================================================
+   Responsive rules + motion preferences
+   ========================================================================== */
+
+@media (max-width: 1320px) {
+  .rail {
+    display: none;
+  }
+}
+
+@media (max-width: 1120px) {
+  .nav {
+    justify-content: flex-end;
+  }
+  .nav__links {
+    display: none;
+  }
+  .nav__burger {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 980px) {
+  .section-head__row {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    align-items: start;
+  }
+  .section-head__desc {
+    padding-bottom: 0;
+  }
+
+  .hero {
+    min-height: 0;
+    padding-top: 118px;
+    padding-bottom: 70px;
+  }
+  .hero__grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .hero__copy {
+    max-width: 100%;
+  }
+  .hero-stage {
+    width: 100%;
+    max-width: 580px;
+    height: clamp(560px, 112vw, 660px);
+    margin-inline: auto;
+  }
+  .hero__scroll {
+    display: none;
+  }
+
+  .focus__head {
+    grid-template-columns: 1fr;
+    align-items: start;
+  }
+  .focus__desc {
+    padding-bottom: 0;
+  }
+  .focus__grid {
+    grid-template-columns: 1fr;
+  }
+  .focus-card__link {
+    padding: 24px 22px;
+  }
+  .focus-card__top {
+    margin-bottom: 22px;
+  }
+  .focus-card__tags {
+    padding-top: 18px;
+  }
+
+  .case-card {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+  .case-card__stage {
+    padding-top: 4px;
+  }
+  .case-screens {
+    max-width: 540px;
+    margin-inline: auto;
+    padding-top: 12px;
+  }
+  .case-phone {
+    width: clamp(118px, 21vw, 164px);
+  }
+
+  .tg {
+    grid-template-columns: 1fr;
+  }
+  .tg__feed-wrap {
+    padding: 28px 8px 6px;
+  }
+
+  .luau__layout {
+    grid-template-columns: 1fr;
+    gap: 34px;
+  }
+  .luau__editor-wrap {
+    width: 100%;
+    max-width: 680px;
+    margin-inline: auto;
+  }
+
+  .about__grid {
+    grid-template-columns: 1fr;
+    gap: 38px;
+  }
+  .about__card-wrap {
+    width: 100%;
+    max-width: 372px;
+    margin-inline: auto;
+  }
+  .about__content {
+    width: 100%;
+    max-width: 660px;
+    margin-inline: auto;
+  }
+
+  .modal__intro {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    align-items: start;
+  }
+  .modal__meta {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .modal__features {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .modal__setup {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  /* The atmosphere keeps its colour and pointer light but drops the busiest
+     decorative layers on small screens. */
+  .ambient__motif--panes,
+  .ambient__motif--beams,
+  .ambient__motif--scan,
+  .ambient__motif--orbit {
+    display: none;
+  }
+  .ambient__motif--grid {
+    opacity: 0.32;
+  }
+  .ambient__motif--rings span {
+    width: 440px;
+    height: 440px;
+  }
+
+  .tg-feed {
+    transform: none;
+  }
+  .tg:hover .tg-feed {
+    transform: translateY(-3px);
+  }
+  .tg-feed__foot {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .contact__tiles {
+    display: none;
+  }
+
+  .modal__gallery-body {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    min-height: 0;
+  }
+  .modal__phone-wrap {
+    min-height: 0;
+  }
+  .modal__phone {
+    width: 186px;
+  }
+  .modal__releases li {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px 14px;
+    padding: 13px;
+  }
+  .modal__release-version {
+    grid-column: 1 / -1;
+  }
+  .modal__release-body {
+    grid-column: 1;
+  }
+  .modal__releases li > .btn {
+    grid-column: 2;
+    grid-row: 2;
+    justify-self: end;
+  }
+  .modal__section-head--row {
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --gutter: 18px;
+  }
+
+  .section {
+    padding-block: 72px;
+  }
+
+  .nav-wrap {
+    padding-top: 10px;
+  }
+  .nav {
+    height: 48px;
+  }
+  .nav__burger {
+    width: 40px;
+    height: 40px;
+  }
+  .mobile-menu {
+    padding-top: 86px;
+  }
+
+  /* --- Hero --------------------------------------------------------------- */
+  .hero {
+    padding-top: 100px;
+    padding-bottom: 56px;
+  }
+  .hero__eyebrow {
+    font-size: 0.6rem;
+    padding: 7px 11px 7px 10px;
+    gap: 7px;
+  }
+  .hero__line--name {
+    font-size: clamp(5rem, 24vw, 7.4rem);
+  }
+  .hero__line--sub {
+    font-size: clamp(1.7rem, 7.6vw, 2.3rem);
+  }
+  .hero__lede {
+    font-size: 0.98rem;
+  }
+  .hero__actions {
+    gap: 8px;
+  }
+  .hero__actions .magnetic {
+    flex: 1 1 auto;
+  }
+  .hero__actions .btn {
+    width: 100%;
+  }
+  .hero__stats {
+    flex-wrap: wrap;
+    row-gap: 18px;
+  }
+  .hero-stat {
+    flex: 1 1 30%;
+    padding-right: 14px;
+  }
+  .hero-stat + .hero-stat {
+    padding-left: 14px;
+  }
+
+  .hero-stage {
+    height: 452px;
+    max-width: 420px;
+  }
+  .hero-stage__ring--a {
+    width: 320px;
+    height: 320px;
+    right: -90px;
+  }
+  .hero-stage__ring--b {
+    display: none;
+  }
+  .hero-stage__aurora {
+    inset: -6% -10% 4% -10%;
+  }
+
+  .hero-now {
+    left: 0;
+    right: auto;
+    top: 18px;
+    width: calc(100% - 106px);
+    padding: 16px 13px 16px;
+    border-radius: 24px;
+  }
+  .hero-now__top {
+    gap: 6px;
+  }
+  .hero-now__top .mini-kicker {
+    font-size: 0.52rem;
+    letter-spacing: 0.1em;
+  }
+  .hero-now__status {
+    gap: 5px;
+    font-size: 0.49rem;
+    letter-spacing: 0.07em;
+  }
+  .hero-now__status .pulse-dot {
+    width: 5px;
+    height: 5px;
+  }
+  .hero-now__app {
+    gap: 10px;
+    margin-top: 16px;
+  }
+  .hero-now__icon-wrap {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+  }
+  .hero-now__icon-wrap img {
+    width: 45px;
+    height: 45px;
+    border-radius: 12px;
+  }
+  .hero-now__name {
+    font-size: 1.3rem;
+  }
+  .hero-now__name span {
+    font-size: 0.6rem;
+  }
+  .hero-now__sub {
+    margin-top: 4px;
+    font-size: 0.49rem;
+    letter-spacing: 0.045em;
+    line-height: 1.4;
+  }
+  .hero-now__line {
+    margin-top: 12px;
+    font-size: 0.78rem;
+    line-height: 1.5;
+  }
+  .hero-now__facts {
+    grid-template-columns: 1.25fr 0.85fr 1fr;
+    gap: 6px;
+    margin-top: 12px;
+    padding-top: 10px;
+  }
+  .hero-now__facts dt {
+    font-size: 0.44rem;
+    letter-spacing: 0.04em;
+  }
+  .hero-now__facts dd {
+    font-size: 0.8rem;
+    letter-spacing: -0.035em;
+  }
+  .hero-now__actions {
+    gap: 6px;
+    margin-top: 12px;
+  }
+  .hero-now__actions .magnetic {
+    flex: 1 1 100%;
+  }
+  .hero-now__actions .btn {
+    width: 100%;
+    min-height: 36px;
+    padding: 0 11px;
+    gap: 6px;
+    font-size: 0.75rem;
+  }
+
+  .hero-mini {
+    right: 0;
+    top: 58px;
+    bottom: auto;
+    width: 96px;
+  }
+  .hero-mini__phone {
+    padding: 4px;
+    border-radius: 21px;
+  }
+  .hero-mini__screen {
+    border-radius: 17px;
+  }
+  .hero-mini__island {
+    top: 9px;
+    height: 8px;
+  }
+  .hero-mini__meta {
+    margin-top: 7px;
+  }
+  .hero-mini__meta strong {
+    font-size: 0.7rem;
+  }
+  .hero-mini__meta span {
+    font-size: 0.44rem;
+    letter-spacing: 0.04em;
+  }
+
+  .hero-controls {
+    bottom: 0;
+  }
+  .hero-screens {
+    flex-wrap: nowrap;
+    max-width: 100%;
+  }
+  .hero-screens button {
+    height: 28px;
+    padding: 0 8px;
+    gap: 4px;
+    font-size: 0.61rem;
+  }
+
+  .marquee {
+    padding: 16px 0;
+  }
+
+  /* --- Focus -------------------------------------------------------------- */
+  .focus {
+    padding-top: 62px;
+  }
+  .focus__title {
+    font-size: clamp(2.2rem, 11vw, 3.1rem);
+  }
+  .focus__head {
+    margin-bottom: 26px;
+  }
+  .focus-card {
+    border-radius: 24px;
+  }
+  .focus-card__link {
+    padding: 20px 18px;
+  }
+  .focus-card__top {
+    margin-bottom: 24px;
+  }
+
+  .section-head {
+    margin-bottom: 30px;
+  }
+  .section-head__title {
+    font-size: clamp(2.05rem, 9.3vw, 3.3rem);
+  }
+  .section-head__desc {
+    font-size: 0.96rem;
+  }
+
+  /* --- Work --------------------------------------------------------------- */
+  .case-card {
+    padding: 20px 16px;
+    border-radius: 28px;
+  }
+  .case-card__title {
+    font-size: clamp(3.1rem, 15.5vw, 4.6rem);
+  }
+  .case-card__index {
+    font-size: 0.58rem;
+  }
+  .case-card__app img {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+  }
+  .case-phone {
+    width: clamp(102px, 28vw, 150px);
+  }
+  .case-phone--1 {
+    margin-inline: -24px;
+  }
+  .case-phone--0 .case-phone__caption span,
+  .case-phone--2 .case-phone__caption span {
+    display: none;
+  }
+  .case-phone__frame {
+    border-radius: 22px;
+    padding: 4px;
+  }
+  .case-phone__frame img,
+  .case-phone__glare {
+    border-radius: 18px;
+  }
+  .case-phone__glare {
+    inset: 4px;
+  }
+  .case-phone__caption b {
+    font-size: 0.74rem;
+  }
+  .case-phone__caption span {
+    font-size: 0.48rem;
+    letter-spacing: 0.06em;
+  }
+  .case-card__metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .case-card__metrics dt {
+    white-space: normal;
+  }
+  .case-card__hint {
+    white-space: normal;
+    text-align: center;
+    font-size: 0.56rem;
+  }
+
+  /* --- Modules ------------------------------------------------------------ */
+  .tg {
+    padding: 20px 16px;
+    border-radius: 28px;
+  }
+  .tg__avatar-wrap {
+    width: 68px;
+    height: 68px;
+  }
+  .tg__badge {
+    width: 26px;
+    height: 26px;
+  }
+  .tg__stats {
+    flex-wrap: wrap;
+    gap: 14px 24px;
+  }
+  .tg__actions .magnetic {
+    flex: 1 1 100%;
+  }
+  .tg__actions .magnetic .btn,
+  .tg__actions > .btn {
+    width: 100%;
+  }
+  .tg__feed-wrap {
+    padding: 26px 0 0;
+  }
+  .tg-feed {
+    padding: 11px;
+    border-radius: 24px;
+  }
+
+  /* --- Luau --------------------------------------------------------------- */
+  .luau__editor {
+    border-radius: 22px;
+  }
+  .luau__bar {
+    padding: 11px 12px;
+    gap: 8px;
+  }
+  .luau__dots {
+    gap: 4px;
+  }
+  .luau__dots span {
+    width: 8px;
+    height: 8px;
+  }
+  .luau__file {
+    font-size: 0.58rem;
+  }
+  .luau__chip {
+    padding: 3px 6px;
+    font-size: 0.5rem;
+  }
+  .luau__code {
+    font-size: 0.65rem;
+    -webkit-overflow-scrolling: touch;
+    -webkit-mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 30px), transparent 100%);
+    mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 30px), transparent 100%);
+  }
+  .luau__code li {
+    padding: 0 40px 0 10px;
+  }
+  .luau__ln {
+    width: 20px;
+    margin-right: 10px;
+  }
+  .luau__terminal {
+    padding: 11px 12px;
+    font-size: 0.61rem;
+  }
+
+  /* --- About -------------------------------------------------------------- */
+  .about__content {
+    gap: 20px;
+  }
+  .about__lede {
+    font-size: 1.08rem;
+  }
+  .about__quote {
+    padding-left: 18px;
+    font-size: 1.3rem;
+  }
+  .about__facts > div {
+    grid-template-columns: 60px minmax(0, 1fr);
+    gap: 12px;
+  }
+  .dcard {
+    border-radius: 26px;
+  }
+  .dcard__banner {
+    height: 116px;
+  }
+
+  /* --- Contact + footer --------------------------------------------------- */
+  .contact {
+    padding-top: 28px;
+  }
+  .contact__panel {
+    padding: 40px 18px;
+    border-radius: 28px;
+  }
+  .contact__kicker {
+    font-size: 0.56rem;
+    letter-spacing: 0.08em;
+    padding: 7px 11px;
+  }
+  .contact__panel h2 {
+    font-size: clamp(2.55rem, 12.4vw, 4.2rem);
+  }
+  .contact__actions .magnetic {
+    flex: 1 1 100%;
+  }
+  .contact__actions .btn {
+    width: 100%;
+  }
+  .contact__channels {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    max-width: 340px;
+    margin-inline: auto;
+  }
+  .contact-channel {
+    width: 100%;
+  }
+  .contact-channel__text {
+    flex: 1;
+  }
+
+  .footer {
+    padding-top: 22px;
+  }
+  .footer__row {
+    justify-content: center;
+    text-align: center;
+  }
+  .footer__mid {
+    flex: 1 1 100%;
+    order: 3;
+  }
+  .footer__legal {
+    font-size: 0.64rem;
+  }
+  .footer__mark {
+    margin-top: 10px;
+  }
+  .footer__mark span {
+    font-size: clamp(5.6rem, 27vw, 10rem);
+  }
+
+  /* --- Modal -------------------------------------------------------------- */
+  .modal {
+    padding: 0;
+  }
+  .modal__panel {
+    border: 0;
+    border-radius: 0;
+  }
+  .modal__bar {
+    padding: 8px 10px 8px 14px;
+  }
+  .modal__close {
+    width: 38px;
+    padding: 0;
+    justify-content: center;
+  }
+  .modal__close span,
+  .modal__close kbd {
+    display: none;
+  }
+  .modal__hero {
+    height: 168px;
+  }
+  .modal__body {
+    padding: 20px 16px 34px;
+    gap: 32px;
+  }
+  .modal__meta {
+    padding: 14px;
+    gap: 12px 14px;
+    border-radius: 18px;
+  }
+  .modal__meta dd {
+    font-size: 0.94rem;
+  }
+  .modal__gallery-tabs {
+    width: 100%;
+    border-radius: 20px;
+  }
+  .modal__gallery-tabs button {
+    flex: 1 1 30%;
+    justify-content: center;
+    padding: 0 8px;
+    height: 36px;
+    font-size: 0.78rem;
+  }
+  .modal__gallery-body {
+    padding: 14px;
+    border-radius: 22px;
+  }
+  .modal__phone {
+    width: 176px;
+  }
+  .modal__features {
+    grid-template-columns: 1fr;
+  }
+  .modal__cta-actions {
+    width: 100%;
+  }
+  .modal__cta-actions .btn {
+    flex: 1 1 100%;
+  }
+}
+
+@media (max-width: 400px) {
+  .hero-stage {
+    height: 438px;
+  }
+  .hero-now {
+    width: calc(100% - 98px);
+    padding: 14px 12px 15px;
+    border-radius: 22px;
+  }
+  .hero-now__name {
+    font-size: 1.18rem;
+  }
+  .hero-now__facts dd {
+    font-size: 0.74rem;
+  }
+  .hero-now__facts dt {
+    font-size: 0.41rem;
+  }
+  .hero-mini {
+    top: 62px;
+    width: 88px;
+  }
+  .dcard__body {
+    padding-inline: 14px;
+  }
+}
+
+@media (hover: none) {
+  .btn:hover,
+  .icon-btn:hover,
+  .focus-card:hover,
+  .case-card:hover,
+  .tg:hover,
+  .dcard:hover,
+  .contact__panel:hover {
+    transform: none;
+  }
+  .dcard:hover {
+    translate: none;
+  }
+}
