@@ -1417,6 +1417,7 @@ html.perf-lite .ambient *,
 html.perf-lite .ambient *::before,
 html.perf-lite .ambient *::after {
   animation: none !important;
+  will-change: auto !important;
 }
 html.perf-lite .ambient__spot {
   display: none !important;

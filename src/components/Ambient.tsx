@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useReducedMotion } from 'motion/react'
 import { useLiteMode, usePerformanceMode } from '../hooks/useMediaQuery'
+import { onScrollFrame } from '../lib/scrollFrame'
 
 export type Scene = 'hero' | 'focus' | 'work' | 'modules' | 'luau' | 'about' | 'contact'
 
@@ -52,30 +53,51 @@ export function Ambient() {
   const [scene, setScene] = useState<Scene>('hero')
 
   // Which part of the page is on screen? Phones and low-power machines keep
-  // the static hero atmosphere, so there is no scroll listener to run there.
+  // the static hero atmosphere, so there is no scroll work to do there.
+  // Section positions are cached on layout changes; each scroll frame only
+  // compares numbers, so switching chapters adds almost nothing to the frame.
   useEffect(() => {
     if (still) return
-    let frame = 0
+    let targets: { id: Scene; top: number }[] = []
+    let viewport = window.innerHeight
+    let currentScene: Scene = 'hero'
+
     const update = () => {
-      frame = 0
-      const line = window.innerHeight * 0.46
+      const line = window.scrollY + viewport * 0.46
       let next: Scene = 'hero'
+      for (const target of targets) {
+        if (target.top <= line) next = target.id
+      }
+      if (next !== currentScene) {
+        currentScene = next
+        setScene(next)
+      }
+    }
+
+    const measure = () => {
+      const y = window.scrollY
+      viewport = window.innerHeight
+      targets = []
       for (const [id, selector] of SCENE_TARGETS) {
         const el = document.querySelector(selector)
-        if (el && el.getBoundingClientRect().top <= line) next = id
+        if (el) targets.push({ id, top: el.getBoundingClientRect().top + y })
       }
-      setScene((current) => (current === next ? current : next))
+      update()
     }
-    const onScroll = () => {
-      if (!frame) frame = requestAnimationFrame(update)
+
+    const stop = onScrollFrame(update)
+    let observer: ResizeObserver | undefined
+    if (typeof ResizeObserver !== 'undefined') {
+      observer = new ResizeObserver(measure)
+      observer.observe(document.body)
     }
-    update()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    window.addEventListener('resize', onScroll)
+    window.addEventListener('resize', measure, { passive: true })
+    measure()
+
     return () => {
-      if (frame) cancelAnimationFrame(frame)
-      window.removeEventListener('scroll', onScroll)
-      window.removeEventListener('resize', onScroll)
+      stop()
+      observer?.disconnect()
+      window.removeEventListener('resize', measure)
     }
   }, [still])
 

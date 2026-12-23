@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { ArrowUpRight, Menu, X } from 'lucide-react'
 import { profile, sections } from '../data/portfolio'
+import { onScrollFrame } from '../lib/scrollFrame'
 
 interface NavProps {
   active: string
@@ -16,20 +17,17 @@ export function Nav({ active }: NavProps) {
   const [scrolled, setScrolled] = useState(false)
 
   useEffect(() => {
-    let frame = 0
+    let last = false
     const update = () => {
-      frame = 0
-      setScrolled(window.scrollY > 24)
+      const next = window.scrollY > 24
+      if (next !== last) {
+        last = next
+        setScrolled(next)
+      }
     }
-    const onScroll = () => {
-      if (!frame) frame = requestAnimationFrame(update)
-    }
+    const stop = onScrollFrame(update)
     update()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => {
-      if (frame) cancelAnimationFrame(frame)
-      window.removeEventListener('scroll', onScroll)
-    }
+    return stop
   }, [])
 
   useEffect(() => {

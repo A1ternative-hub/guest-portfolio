@@ -152,6 +152,7 @@ ol {
   z-index: -1;
   overflow: hidden;
   pointer-events: none;
+  contain: layout style paint;
   background: radial-gradient(120% 85% at 50% -12%, var(--bg-1) 0%, var(--bg-0) 54%, oklch(0.085 0.018 282) 100%);
 }
 
@@ -165,17 +166,20 @@ ol {
     radial-gradient(52% 44% at 50% 36%, color-mix(in oklab, var(--accent-3) 13%, transparent), transparent 70%),
     radial-gradient(40% 38% at 80% 20%, color-mix(in oklab, var(--accent-1) 9%, transparent), transparent 72%);
   transform: translate3d(calc(var(--mx) * -14px), calc(var(--my) * -10px), 0);
+  will-change: transform;
 }
 
 .ambient__parallax {
   position: absolute;
   inset: -8%;
   transform: translate3d(calc(var(--mx) * 24px), calc(var(--my) * 18px), 0);
+  will-change: transform;
 }
 
 .ambient__orb {
   position: absolute;
   border-radius: 50%;
+  will-change: transform;
   transition:
     translate 1.15s var(--ease-out),
     scale 1.15s var(--ease-out),
@@ -189,7 +193,7 @@ ol {
   top: -36vw;
   background: radial-gradient(circle at 50% 50%, var(--orb-a), transparent 66%);
   animation: orb-a 28s ease-in-out infinite alternate;
-  animation-timing-function: steps(84, end);
+  animation-timing-function: steps(840, end);
 }
 
 .ambient__orb--b {
@@ -199,7 +203,7 @@ ol {
   top: 4vh;
   background: radial-gradient(circle at 50% 50%, var(--orb-b), transparent 66%);
   animation: orb-b 34s ease-in-out infinite alternate;
-  animation-timing-function: steps(102, end);
+  animation-timing-function: steps(1020, end);
 }
 
 .ambient__orb--c {
@@ -209,7 +213,7 @@ ol {
   bottom: -44vw;
   background: radial-gradient(circle at 50% 50%, var(--orb-c), transparent 66%);
   animation: orb-c 30s ease-in-out infinite alternate;
-  animation-timing-function: steps(90, end);
+  animation-timing-function: steps(900, end);
 }
 
 .ambient__orb--d {
@@ -219,8 +223,13 @@ ol {
   bottom: -12vw;
   background: radial-gradient(circle at 50% 50%, var(--orb-d), transparent 66%);
   animation: orb-d 25s ease-in-out infinite alternate;
-  animation-timing-function: steps(75, end);
+  animation-timing-function: steps(750, end);
 }
+
+/* Slow ambient loops advance at 30 or 60 updates per second via `steps()`.
+   They still read as continuous motion, unlike the old 3 fps ticks, while
+   leaving the GPU idle between updates on high-refresh displays. Scroll and
+   pointer effects are not capped. */
 
 /* Each chapter re-places the same four lights, so the atmosphere changes
    character without loading another scene. */
@@ -421,6 +430,7 @@ ol {
   -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 0%, transparent 68%);
   mask-image: radial-gradient(circle at 50% 50%, #000 0%, transparent 68%);
   transform: translate3d(calc(var(--gx) - 280px), calc(var(--gy) - 280px), 0);
+  will-change: transform;
   transition: none;
 }
 
@@ -431,7 +441,7 @@ ol {
   background: var(--accent-2);
   box-shadow: 0 0 10px color-mix(in oklab, var(--accent-1) 70%, transparent);
   animation: star-twinkle 4.2s ease-in-out infinite alternate;
-  animation-timing-function: steps(16, end);
+  animation-timing-function: steps(126, end);
 }
 
 .ambient[data-scene='hero'] .ambient__motif--stars {
@@ -454,41 +464,48 @@ ol {
   }
 }
 
-/* Focus: three light lanes. Soft radial lanes instead of a blur filter keep
-   the same glow without the GPU blur pass. */
+/* Focus: three light lanes. A vertical gradient with feathered mask edges
+   gives the same soft shafts a blur filter used to, without the extra GPU
+   blur pass on every frame. */
 .ambient__motif--beams span {
   position: absolute;
-  top: -34vh;
-  width: 38vw;
-  height: 150vh;
-  background: radial-gradient(
-    44% 48% at 50% 48%,
-    color-mix(in oklab, var(--accent-1) 15%, transparent),
-    transparent 74%
+  top: -30vh;
+  width: 22vw;
+  height: 140vh;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    color-mix(in oklab, var(--accent-1) 15%, transparent) 34%,
+    transparent 88%
   );
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 18%, #000 82%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 18%, #000 82%, transparent 100%);
   transform-origin: 50% 0;
   rotate: 12deg;
+  will-change: transform;
   animation: beam-sway 10s ease-in-out infinite alternate;
-  animation-timing-function: steps(40, end);
+  animation-timing-function: steps(300, end);
 }
 .ambient__motif--beams span:nth-child(1) {
   left: 8%;
 }
 .ambient__motif--beams span:nth-child(2) {
   left: 38%;
-  background: radial-gradient(
-    44% 48% at 50% 48%,
-    color-mix(in oklab, var(--accent-2) 13%, transparent),
-    transparent 74%
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    color-mix(in oklab, var(--accent-2) 14%, transparent) 30%,
+    transparent 86%
   );
   animation-delay: -3.4s;
 }
 .ambient__motif--beams span:nth-child(3) {
   left: 68%;
-  background: radial-gradient(
-    44% 48% at 50% 48%,
-    color-mix(in oklab, var(--accent-3) 14%, transparent),
-    transparent 74%
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    color-mix(in oklab, var(--accent-3) 15%, transparent) 38%,
+    transparent 90%
   );
   animation-delay: -6.2s;
 }
@@ -517,8 +534,9 @@ ol {
   box-shadow:
     inset 0 1px 0 oklch(1 0 0 / 0.18),
     0 30px 70px oklch(0.03 0.02 282 / 0.35);
+  will-change: transform;
   animation: pane-drift 12s ease-in-out infinite alternate;
-  animation-timing-function: steps(48, end);
+  animation-timing-function: steps(360, end);
 }
 .ambient__motif--panes span:nth-child(1) {
   right: 5%;
@@ -568,8 +586,9 @@ ol {
   border: 1px solid color-mix(in oklab, var(--accent-1) 24%, transparent);
   opacity: 0.3;
   transform: translate(-50%, -50%) scale(0.6);
+  will-change: transform, opacity;
   animation: ripple 8s cubic-bezier(0.2, 0.7, 0.3, 1) infinite;
-  animation-timing-function: steps(80, end);
+  animation-timing-function: steps(480, end);
 }
 .ambient__motif--rings span:nth-child(2) {
   animation-delay: -2s;
@@ -593,7 +612,7 @@ ol {
     0 0 46px color-mix(in oklab, var(--accent-1) 60%, transparent);
   transform: translate(-50%, -50%);
   animation: pulse-soft 3.2s ease-in-out infinite;
-  animation-timing-function: steps(32, end);
+  animation-timing-function: steps(96, end);
 }
 .ambient[data-scene='modules'] .ambient__motif--rings {
   visibility: visible;
@@ -636,8 +655,9 @@ ol {
     color-mix(in oklab, var(--accent-1) 11%, transparent) 50%,
     transparent
   );
+  will-change: transform;
   animation: scan-sweep 7.5s linear infinite;
-  animation-timing-function: steps(113, end);
+  animation-timing-function: steps(450, end);
 }
 .ambient[data-scene='luau'] .ambient__motif--scan {
   visibility: visible;
@@ -663,8 +683,9 @@ ol {
   border-radius: 50%;
   border: 1px dashed oklch(1 0 0 / 0.14);
   transform: translate(-50%, -50%) rotate(-16deg);
+  will-change: transform;
   animation: orbit-spin 90s linear infinite;
-  animation-timing-function: steps(270, end);
+  animation-timing-function: steps(2700, end);
 }
 .ambient__orbit-ring::after {
   content: '';
@@ -680,8 +701,9 @@ ol {
   width: 620px;
   height: 620px;
   transform: translate(-50%, -50%);
+  will-change: transform;
   animation: orbit-spin 26s linear infinite;
-  animation-timing-function: steps(130, end);
+  animation-timing-function: steps(1560, end);
 }
 .ambient__orbit-dot::before {
   content: '';
@@ -727,8 +749,9 @@ ol {
   -webkit-mask-image: radial-gradient(circle, #000 0%, transparent 62%);
   mask-image: radial-gradient(circle, #000 0%, transparent 62%);
   transform: translate(-50%, -50%);
+  will-change: transform;
   animation: rays-spin 110s linear infinite;
-  animation-timing-function: steps(220, end);
+  animation-timing-function: steps(3300, end);
   opacity: 0.45;
 }
 .ambient[data-scene='contact'] .ambient__motif--rays {
@@ -765,6 +788,7 @@ ol {
     transparent 62%
   );
   transform: translate3d(calc(var(--gx) - 380px), calc(var(--gy) - 380px), 0);
+  will-change: transform;
 }
 
 .ambient__loom {
@@ -774,6 +798,7 @@ ol {
     radial-gradient(48% 40% at 50% 46%, color-mix(in oklab, var(--accent-1) 7%, transparent), transparent 70%),
     radial-gradient(42% 36% at 50% 82%, color-mix(in oklab, var(--accent-3) 6%, transparent), transparent 72%);
   transform: translate3d(calc(var(--mx) * -10px), calc(var(--my) * -8px), 0);
+  will-change: transform;
 }
 
 .ambient__vignette {
@@ -806,6 +831,7 @@ ol {
   height: 2px;
   z-index: 110;
   transform-origin: 0 50%;
+  will-change: transform;
   background: var(--grad-text);
   box-shadow: 0 0 18px color-mix(in oklab, var(--accent-1) 55%, transparent);
 }
@@ -1023,7 +1049,7 @@ ol {
   border-radius: 50%;
   border: 1px solid color-mix(in oklab, var(--accent-1) 65%, transparent);
   animation: pulse-ring 2.4s ease-out infinite;
-  animation-timing-function: steps(29, end);
+  animation-timing-function: steps(72, end);
 }
 @keyframes pulse-ring {
   0% {

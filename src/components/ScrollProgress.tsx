@@ -1,9 +1,11 @@
 import { useEffect, useRef } from 'react'
+import { onScrollFrame } from '../lib/scrollFrame'
 
 /**
- * Slim reading-progress bar driven by one rAF-throttled scroll listener.
- * Writes the transform straight to the element so scrolling never re-renders
- * React and never runs a spring simulation.
+ * Slim reading-progress bar driven by the shared scroll frame.
+ * The scroll range is measured on layout changes, and each frame writes the
+ * transform straight to the element so scrolling never re-renders React and
+ * never runs a spring simulation.
  */
 export function ScrollProgress() {
   const ref = useRef<HTMLDivElement>(null)
@@ -11,27 +13,31 @@ export function ScrollProgress() {
   useEffect(() => {
     const el = ref.current
     if (!el) return
-
-    let frame = 0
+    let max = 0
 
     const paint = () => {
-      frame = 0
-      const max = document.documentElement.scrollHeight - window.innerHeight
       const progress = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0
       el.style.transform = `scaleX(${progress.toFixed(4)})`
     }
 
-    const schedule = () => {
-      if (!frame) frame = requestAnimationFrame(paint)
+    const measure = () => {
+      max = document.documentElement.scrollHeight - window.innerHeight
+      paint()
     }
 
-    paint()
-    window.addEventListener('scroll', schedule, { passive: true })
-    window.addEventListener('resize', schedule)
+    const stop = onScrollFrame(paint)
+    let observer: ResizeObserver | undefined
+    if (typeof ResizeObserver !== 'undefined') {
+      observer = new ResizeObserver(measure)
+      observer.observe(document.body)
+    }
+    window.addEventListener('resize', measure, { passive: true })
+    measure()
+
     return () => {
-      if (frame) cancelAnimationFrame(frame)
-      window.removeEventListener('scroll', schedule)
-      window.removeEventListener('resize', schedule)
+      stop()
+      observer?.disconnect()
+      window.removeEventListener('resize', measure)
     }
   }, [])
 

@@ -19,6 +19,7 @@ import {
   type GalleryId,
 } from '../data/portfolio'
 import { useLiteMode } from '../hooks/useMediaQuery'
+import { onScrollFrame } from '../lib/scrollFrame'
 import { CountUp } from './ui/CountUp'
 import { Magnetic } from './ui/Magnetic'
 
@@ -39,31 +40,44 @@ export function Hero({ onOpenCase }: HeroProps) {
   const [paused, setPaused] = useState(false)
   const heroInView = useInView(heroRef, { amount: 0.05 })
 
-  // Scroll-linked drift is desktop/mouse only. Phones skip the listener entirely.
+  // Scroll-linked drift is desktop/mouse only. Phones skip the listener
+  // entirely, and the hero box is measured on layout changes so each scroll
+  // frame only does the progress arithmetic.
   const progress = useMotionValue(0)
   useEffect(() => {
     if (!parallax) {
       progress.set(0)
       return
     }
-    let frame = 0
+    let top = 0
+    let height = 1
+
     const update = () => {
-      frame = 0
+      const y = top - window.scrollY
+      progress.set(Math.min(1, Math.max(0, -y / height)))
+    }
+
+    const measure = () => {
       const el = heroRef.current
       if (!el) return
-      const top = el.getBoundingClientRect().top
-      progress.set(Math.min(1, Math.max(0, -top / Math.max(1, el.offsetHeight))))
+      top = el.getBoundingClientRect().top + window.scrollY
+      height = Math.max(1, el.offsetHeight)
+      update()
     }
-    const onScroll = () => {
-      if (!frame) frame = requestAnimationFrame(update)
+
+    const stop = onScrollFrame(update)
+    let observer: ResizeObserver | undefined
+    if (typeof ResizeObserver !== 'undefined' && heroRef.current) {
+      observer = new ResizeObserver(measure)
+      observer.observe(heroRef.current)
     }
-    update()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    window.addEventListener('resize', onScroll)
+    window.addEventListener('resize', measure, { passive: true })
+    measure()
+
     return () => {
-      if (frame) cancelAnimationFrame(frame)
-      window.removeEventListener('scroll', onScroll)
-      window.removeEventListener('resize', onScroll)
+      stop()
+      observer?.disconnect()
+      window.removeEventListener('resize', measure)
     }
   }, [parallax, progress])
   const copyY = useTransform(progress, [0, 1], [0, 56])

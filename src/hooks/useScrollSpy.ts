@@ -1,53 +1,69 @@
 import { useEffect, useState } from 'react'
+import { onScrollFrame } from '../lib/scrollFrame'
 
 /**
- * Lightweight scroll-spy driven by one rAF-throttled scroll listener.
+ * Lightweight scroll-spy driven by the shared scroll frame.
+ * Section positions are measured when the document layout changes, so
+ * scrolling only compares cached numbers instead of re-reading every section.
  * Returns '' until the first section approaches the viewport's upper third.
  */
 export function useScrollSpy(ids: readonly string[]) {
   const [active, setActive] = useState('')
 
   useEffect(() => {
-    let frame = 0
+    let tops: { id: string; top: number }[] = []
+    let docHeight = 0
+    let last = ''
 
     const update = () => {
-      frame = 0
+      if (!tops.length) return
       const vh = window.innerHeight
-      const doc = document.documentElement
-      const first = document.getElementById(ids[0])
-      if (!first) return
+      const y = window.scrollY
+      let current: string
 
       // Before the first chapter: nothing is active.
-      if (window.scrollY + vh * 0.38 < first.offsetTop) {
-        setActive('')
-        return
+      if (y + vh * 0.38 < tops[0].top) {
+        current = ''
+      } else if (y + vh >= docHeight - 4) {
+        // At the very bottom: always highlight the final chapter.
+        current = ids[ids.length - 1]
+      } else {
+        current = tops[0].id
+        for (const entry of tops) {
+          if (entry.top - y <= vh * 0.42) current = entry.id
+        }
       }
 
-      // At the very bottom: always highlight the final chapter.
-      if (window.scrollY + vh >= doc.scrollHeight - 4) {
-        setActive(ids[ids.length - 1])
-        return
+      if (current !== last) {
+        last = current
+        setActive(current)
       }
+    }
 
-      let current = ids[0]
+    const measure = () => {
+      const y = window.scrollY
+      tops = []
       for (const id of ids) {
         const el = document.getElementById(id)
-        if (el && el.getBoundingClientRect().top <= vh * 0.42) current = id
+        if (el) tops.push({ id, top: el.getBoundingClientRect().top + y })
       }
-      setActive(current)
+      docHeight = document.documentElement.scrollHeight
+      update()
     }
 
-    const onScroll = () => {
-      if (!frame) frame = requestAnimationFrame(update)
+    const stop = onScrollFrame(update)
+    let observer: ResizeObserver | undefined
+    if (typeof ResizeObserver !== 'undefined') {
+      observer = new ResizeObserver(measure)
+      observer.observe(document.body)
     }
+    window.addEventListener('resize', measure, { passive: true })
+    measure()
 
-    update()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    window.addEventListener('resize', onScroll)
     return () => {
-      if (frame) cancelAnimationFrame(frame)
-      window.removeEventListener('scroll', onScroll)
-      window.removeEventListener('resize', onScroll)
+      stop()
+      observer?.disconnect()
+      window.removeEventListener('resize', measure)
     }
   }, [ids])
 

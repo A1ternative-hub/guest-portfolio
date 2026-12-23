@@ -218,7 +218,6 @@
   width: 44%;
   background: var(--accent-1);
   animation: scroll-sweep 2.4s ease-in-out infinite;
-  animation-timing-function: steps(36, end);
 }
 
 /* --- Identity stage ------------------------------------------------------- */
@@ -235,16 +234,31 @@
   position: absolute;
   inset: -8% -10% -4% -12%;
   border-radius: 50%;
-  /* Soft radial falloff does the work a blur filter used to do, without the
-     extra GPU blur pass on every scroll frame. */
+  /* Layered radial stops with a long tail reproduce the soft blur halo
+     without paying for a live blur filter on every frame. */
   background:
-    radial-gradient(circle at 34% 36%, color-mix(in oklab, var(--accent-1) 38%, transparent), transparent 64%),
-    radial-gradient(circle at 76% 68%, color-mix(in oklab, var(--accent-3) 36%, transparent), transparent 62%),
-    radial-gradient(circle at 52% 86%, color-mix(in oklab, var(--accent-2) 20%, transparent), transparent 64%);
+    radial-gradient(
+      circle at 34% 36%,
+      color-mix(in oklab, var(--accent-1) 42%, transparent) 0%,
+      color-mix(in oklab, var(--accent-1) 24%, transparent) 28%,
+      transparent 68%
+    ),
+    radial-gradient(
+      circle at 76% 68%,
+      color-mix(in oklab, var(--accent-3) 40%, transparent) 0%,
+      color-mix(in oklab, var(--accent-3) 22%, transparent) 28%,
+      transparent 66%
+    ),
+    radial-gradient(
+      circle at 52% 86%,
+      color-mix(in oklab, var(--accent-2) 24%, transparent) 0%,
+      color-mix(in oklab, var(--accent-2) 12%, transparent) 30%,
+      transparent 68%
+    );
   opacity: 0.8;
   pointer-events: none;
   animation: aura-breathe 9s ease-in-out infinite alternate;
-  animation-timing-function: steps(36, end);
+  animation-timing-function: steps(270, end);
 }
 
 .hero-stage__ring {
@@ -261,7 +275,7 @@
   border-style: dashed;
   border-color: oklch(1 0 0 / 0.11);
   animation: spin 64s linear infinite;
-  animation-timing-function: steps(256, end);
+  animation-timing-function: steps(1920, end);
 }
 .hero-stage__ring--b {
   width: 250px;
@@ -691,8 +705,9 @@
 .marquee__track {
   display: flex;
   width: max-content;
+  /* Runs at full display refresh; it is a cheap transform layer and the
+     scrolling strip should stay sharp next to 240 Hz scroll. */
   animation: marquee 34s linear infinite;
-  animation-timing-function: steps(1020, end);
 }
 .marquee:hover .marquee__track {
   animation-play-state: paused;

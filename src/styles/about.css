@@ -36,7 +36,7 @@
   background: var(--accent-1);
   box-shadow: 0 0 8px var(--accent-1);
   animation: pulse-soft 2.6s ease-in-out infinite;
-  animation-timing-function: steps(26, end);
+  animation-timing-function: steps(78, end);
 }
 
 /* --- Discord profile card ------------------------------------------------- */
@@ -114,7 +114,7 @@
   top: -72px;
   background: radial-gradient(circle at 42% 42%, color-mix(in oklab, var(--accent-1) 78%, white), transparent 70%);
   animation: float-y 8s ease-in-out infinite;
-  animation-timing-function: steps(40, end);
+  animation-timing-function: steps(240, end);
 }
 .dcard__banner-orb--b {
   width: 190px;
@@ -124,7 +124,7 @@
   background: radial-gradient(circle at 50% 50%, color-mix(in oklab, var(--accent-2) 62%, white), transparent 68%);
   opacity: 0.85;
   animation: float-y 10s ease-in-out -3s infinite;
-  animation-timing-function: steps(50, end);
+  animation-timing-function: steps(300, end);
 }
 .dcard__banner-orb--c {
   width: 150px;
@@ -133,7 +133,7 @@
   bottom: -104px;
   background: radial-gradient(circle at 50% 50%, color-mix(in oklab, var(--accent-4) 66%, white), transparent 68%);
   animation: float-y 12s ease-in-out -6s infinite;
-  animation-timing-function: steps(60, end);
+  animation-timing-function: steps(360, end);
 }
 .dcard__banner-grid {
   position: absolute;
@@ -214,13 +214,13 @@
   background: var(--accent-1);
   box-shadow: 0 0 8px var(--accent-1);
   animation: pulse-soft 2.4s ease-in-out infinite;
-  animation-timing-function: steps(24, end);
+  animation-timing-function: steps(72, end);
 }
 .dcard__presence-dot--online {
   background: var(--accent-1);
   box-shadow: 0 0 8px var(--accent-1);
   animation: pulse-soft 2.4s ease-in-out infinite;
-  animation-timing-function: steps(24, end);
+  animation-timing-function: steps(72, end);
 }
 .dcard__presence-dot--idle {
   background: var(--accent-2);
@@ -271,7 +271,7 @@
   );
   box-shadow: 0 0 28px color-mix(in oklab, var(--accent-1) 30%, transparent);
   animation: spin 18s linear infinite;
-  animation-timing-function: steps(72, end);
+  animation-timing-function: steps(540, end);
   transition: box-shadow 0.45s ease;
 }
 .dcard:hover .dcard__avatar-ring {
@@ -674,5 +674,5 @@
   background: var(--accent-1);
   box-shadow: 0 0 10px var(--accent-1);
   animation: pulse-soft 2.8s ease-in-out infinite;
-  animation-timing-function: steps(28, end);
+  animation-timing-function: steps(84, end);
 }
