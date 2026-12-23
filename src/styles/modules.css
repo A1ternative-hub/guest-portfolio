@@ -19,7 +19,6 @@
     transform 0.55s var(--ease-out),
     border-color 0.3s ease,
     box-shadow 0.5s var(--ease-out);
-  will-change: transform;
 }
 .tg:hover {
   border-color: var(--line-2);
@@ -238,12 +237,10 @@
   padding: 14px;
   border-radius: 30px;
   border: 1px solid var(--line-2);
-  background: linear-gradient(170deg, oklch(0.22 0.032 282 / 0.78), oklch(0.13 0.02 282 / 0.88));
+  background: linear-gradient(170deg, oklch(0.22 0.032 282 / 0.9), oklch(0.13 0.02 282 / 0.95));
   box-shadow:
     0 38px 84px oklch(0.03 0.02 282 / 0.6),
     inset 0 1px 0 oklch(1 0 0 / 0.14);
-  -webkit-backdrop-filter: blur(18px) saturate(140%);
-  backdrop-filter: blur(18px) saturate(140%);
   transform: rotate(-1.8deg);
   transition: transform 0.55s var(--ease-out);
 }

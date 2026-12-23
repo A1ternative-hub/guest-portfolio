@@ -24,7 +24,7 @@ export const profile = {
   name: 'Guest',
   handle: 'gtsw1',
   role: 'Independent developer',
-  tagline: 'Independent developer. LSPosed modules, Luau, and interfaces that feel alive.',
+  tagline: 'Independent developer. LSPosed modules for Samsung phones, Luau in private, and interfaces that feel alive.',
   discord: 'gtsw1',
   telegramPersonal: { label: '@Guestoss', url: 'https://t.me/Guestoss' },
   github: { label: 'addictedcaf', url: 'https://github.com/addictedcaf' },
@@ -70,7 +70,7 @@ export const focusAreas = [
     num: '01',
     kicker: 'Android systems',
     title: 'I work close to the system.',
-    body: 'System UI, glass, blur and touch feedback — where a single dropped frame is impossible to hide.',
+    body: 'System UI, glass, blur and touch feedback. One dropped frame shows up right away.',
     tags: ['LSPosed', 'System UI', 'Glass & blur'],
     href: '#work',
     cta: 'See it shipped',
@@ -80,8 +80,8 @@ export const focusAreas = [
     id: 'luau',
     num: '02',
     kicker: 'Luau / Roblox',
-    title: 'A second craft, kept private.',
-    body: 'Exploit scripting, kept private: tight input loops, small tools and code that stays out of the way.',
+    title: 'Luau I write in private.',
+    body: 'Exploit scripting since 2024: tight input loops, small tools and code that stays out of the way.',
     tags: ['Luau', 'Exploit scripting', 'Input & timing'],
     href: '#luau',
     cta: 'Read the Luau note',
@@ -92,7 +92,7 @@ export const focusAreas = [
     num: '03',
     kicker: 'Motion & interaction',
     title: 'The 60th frame is part of the feature.',
-    body: 'Springs with weight, blur that follows the content, menus that grow from what you touched — on a panel or a web page.',
+    body: 'Springs with weight, blur that follows the content, menus that grow from what you touched, on a phone panel or a web page.',
     tags: ['Spring physics', 'Interaction', 'Micro-motion'],
     href: '#about',
     cta: 'How I think',
@@ -136,9 +136,9 @@ export const gallery: GalleryItem[] = [
     id: 'panel',
     label: 'Control centre',
     kicker: '01 · Quick panel',
-    title: 'A control centre that feels poured, not drawn.',
+    title: 'A control centre built out of glass.',
     description:
-      'Wi-Fi, Bluetooth, media, brightness and volume sit in big glass cards, with rows of round tiles underneath. Every surface reflects the screen behind the shade through live blur — a video underneath keeps moving through the glass.',
+      'Wi-Fi, Bluetooth, media, brightness and volume sit in big glass cards, with rows of round tiles underneath. Every surface reflects the screen behind the shade using live blur, so a video playing underneath keeps moving through the glass.',
     details: [
       'Glass on cards, tiles, sliders and notifications',
       'Hold Wi-Fi, Bluetooth, mobile data, hotspot or DND for their menus',
@@ -151,7 +151,7 @@ export const gallery: GalleryItem[] = [
     id: 'player',
     label: 'Media player',
     kicker: '02 · Now playing',
-    title: 'Album art melts into glass.',
+    title: 'Album art fades into the glass.',
     description:
       'Tap the media card and it opens into a full player: square artwork fading into the glass, a seek bar coloured from the cover, app extras, per-app volume and a media output switcher that can target two devices at once.',
     details: [
@@ -166,9 +166,9 @@ export const gallery: GalleryItem[] = [
     id: 'editor',
     label: 'Layout editor',
     kicker: '03 · Make it yours',
-    title: 'Move anything. Resize everything.',
+    title: 'Drag, resize and rearrange the panel.',
     description:
-      'Hold and drag cards, sliders and tiles wherever you want them, then drag a corner to resize. Choose one to four tile rows per page, recolor icons, hide items with − and add them back with +. The Look tab holds every glass slider with a live preview.',
+      'Hold and drag cards, sliders and tiles wherever you want them, then drag a corner to resize. Choose one to four tile rows per page, recolor icons, tap − to hide an item or + to bring it back. The Look tab holds every glass slider with a live preview.',
     details: [
       'Hold and drag cards, sliders and tiles; drag a corner to resize',
       'One to four tile rows per page, with or without names',
@@ -204,7 +204,7 @@ export const releases: Release[] = [
     name: 'V1.4',
     dateISO: '2026-12-04T21:50:34Z',
     dateLabel: '4 Dec 2026',
-    headline: 'One UI 9.5 support & a rebuilt big media player',
+    headline: 'One UI 9.5 support and a rebuilt big media player',
     summary:
       'The latest build adds One UI 9.5, a cleaner ColorOS-style full media player, earbud and headphone icons that react as devices connect, and a pile of layout, performance and notification-glass fixes.',
     highlights: [
@@ -251,7 +251,7 @@ export const releases: Release[] = [
     name: 'V1.2',
     dateISO: '2026-11-18T13:13:47Z',
     dateLabel: '18 Nov 2026',
-    headline: 'One UI 8, four glass looks & full customisation',
+    headline: 'One UI 8, four glass looks and full customisation',
     summary:
       'The big one. One APK now covers One UI 9, 8.5 and 8, and almost every part of the look becomes yours: four glass finishes with seven sliders, blur strengths, tile rows, icon colours, Slider jelly and glass notifications.',
     highlights: [
@@ -275,7 +275,7 @@ export const releases: Release[] = [
     name: 'v1.0.1',
     dateISO: '2026-11-14T19:55:12Z',
     dateLabel: '14 Nov 2026',
-    headline: 'Glass for notifications & a long polish pass',
+    headline: 'Glass for notifications and a long polish pass',
     summary:
       'A same-day follow-up to the first release that brings glass to notification cards and their buttons, cleans up pixelated corners and icon glitches, and adds more layout customisation.',
     highlights: [
@@ -329,7 +329,7 @@ export const requirements = [
 export const installSteps = [
   {
     title: 'Download the APK',
-    body: 'Grab the latest ColorCC.apk from the Releases list below — the V1.4 asset I uploaded on GitHub. Older builds stay there for rollback.',
+    body: 'Download ColorCC.apk below. That is the V1.4 build I uploaded to GitHub; older builds stay there for rollback.',
     code: null as string | null,
   },
   {
@@ -344,16 +344,16 @@ export const installSteps = [
   },
   {
     title: 'Pull down the quick panel',
-    body: 'ColorCC should greet you instead of the stock panel. To update later, install the new APK over the old one and restart System UI again.',
+    body: 'The quick panel should now be ColorCC. To update later, install the new APK over the old one and restart System UI again.',
     code: null,
   },
 ]
 
 export const goodToKnow = {
   fallback:
-    'If something fails, the stock panel takes over. After three crashes ColorCC disables itself — remove /data/user_de/0/com.android.systemui/files/colorcc_crashes, then restart System UI.',
+    'If something fails, the stock panel takes over. After three crashes ColorCC disables itself. To reset it, remove /data/user_de/0/com.android.systemui/files/colorcc_crashes and restart System UI.',
   uninstall:
-    'To remove it from a root shell: su -c "pm uninstall dev.colorcc" — or disable ColorCC in LSPosed and restart System UI. Root manager safe mode works too.',
+    'To remove it from a root shell, run su -c "pm uninstall dev.colorcc". You can also disable ColorCC in LSPosed and restart System UI, or use your root manager’s safe mode.',
   source:
     'The GitHub repository holds the APK and documentation only; the source is not public. ColorCC is free to download and use. Share this page or the GitHub link instead of re-uploading the APK or images.',
   disclaimer:
@@ -364,29 +364,29 @@ export const glassFeatures = [
   {
     id: 'glass',
     kicker: 'Glass engine',
-    title: 'Four looks. Seven sliders. Live blur.',
+    title: 'Four glass styles with seven sliders.',
     body: 'Liquid, Frosted, Opaque or None. Tune tint, edge shine, edge width, edge glow, frost, colour strength and thickness over a live preview, then choose Light, Normal, Strong or Custom blur.',
     span: 'wide',
   },
   {
     id: 'layout',
     kicker: 'Layout',
-    title: 'A panel that rearranges itself around you.',
-    body: 'Hold and drag cards, sliders and tiles. Resize by dragging a corner. One to four tile rows per page, custom icon colours, and − / + to remove or bring anything back.',
+    title: 'Move, resize and hide any part of the panel.',
+    body: 'Hold and drag cards, sliders and tiles. Resize by dragging a corner. One to four tile rows per page, custom icon colours, and tap − to remove an item or + to bring it back.',
     span: 'normal',
   },
   {
     id: 'media',
     kicker: 'Media',
-    title: 'Album art, melted into the glass.',
+    title: 'Album art fades into the glass player.',
     body: 'A full player opens from the media card. The seek bar borrows its colour from the artwork, with app extras, per-app volume and a two-device output switcher.',
     span: 'normal',
   },
   {
     id: 'motion',
     kicker: 'Motion',
-    title: 'Springs with manners.',
-    body: 'Every card pours in under your finger, stretches as it falls and settles a little past its place. Swipe between panels like a liquid sheet, with rubber-band overscroll and adjustable Slider jelly.',
+    title: 'Every transition runs on a spring.',
+    body: 'Cards stretch under your finger as they open and settle a little past their resting spot. Swipe between panels like a liquid sheet, with rubber-band overscroll and adjustable Slider jelly.',
     span: 'normal',
   },
   {
@@ -412,7 +412,7 @@ export const telegram = {
   previewUrl: 'https://t.me/s/coloredmodules',
   avatar: './assets/profile/colored-modules.webp',
   subscribers: '2.94K',
-  scopeNote: 'LSPosed modules and test builds only — my Luau work is separate.',
+  scopeNote: 'LSPosed modules and test builds only. My Luau work is separate.',
   stats: [
     { value: '2.94K', label: 'subscribers' },
     { value: '26', label: 'photos' },
@@ -423,7 +423,7 @@ export const telegram = {
     {
       tag: 'Release',
       tone: 'bright',
-      text: 'ColorCC v1.4 is out — One UI 9.5 support, a rebuilt media player and earbud icons.',
+      text: 'ColorCC v1.4 is out with One UI 9.5 support, a rebuilt media player and earbud icons.',
       attachment: { title: 'ColorCC.apk', meta: 'V1.4 · 261 KB · 4,032 downloads' },
     },
     {
@@ -445,7 +445,7 @@ export const luau = {
   since: 2024,
   status: 'Private builds · nothing public yet',
   intro:
-    'It’s a separate craft from my Android work: a different runtime, smaller tools and code tuned until the timing disappears.',
+    'Luau is a separate thing from my Android work: a different runtime, smaller tools and code I keep tuning until the timing feels right.',
 }
 
 /* Palette lives in styles/tokens.css: near-black, soft white, one periwinkle accent. */

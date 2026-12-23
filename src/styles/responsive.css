@@ -198,6 +198,13 @@
   .modal__section-head--row {
     align-items: flex-start;
   }
+  .modal__setup {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .modal__steps {
+    min-width: 0;
+  }
 }
 
 @media (max-width: 640px) {
@@ -751,4 +758,697 @@
   .dcard:hover {
     translate: none;
   }
+  .tg:hover .tg-feed {
+    transform: none;
+  }
+  .hero-now:hover .hero-now__sheen {
+    transform: translateX(-130%);
+  }
+  .hero-now:hover .hero-now__spot {
+    opacity: 0;
+  }
+  .hero-now:hover .hero-now__icon-wrap {
+    transform: none;
+  }
+  .dcard:hover .dcard__avatar-wrap,
+  .dcard:hover .dcard__verified,
+  .dcard:hover .dcard__clan {
+    transform: none;
+  }
+  .dcard:hover .dcard__dev-badge {
+    transform: translateX(-50%);
+  }
+  .tg:hover .tg__avatar-wrap,
+  .tg:hover .tg__badge {
+    transform: none;
+  }
+}
+
+/* ==========================================================================
+   Phone layout (<= 640px): readable type, flow-based hero, upright cards
+   ========================================================================== */
+
+@media (max-width: 640px) {
+  /* --- Hero --------------------------------------------------------------- */
+  .hero {
+    padding-top: 92px;
+    padding-bottom: 46px;
+  }
+  .hero__grid {
+    gap: 34px;
+  }
+  .hero__eyebrow {
+    font-size: 0.68rem;
+    letter-spacing: 0.07em;
+    padding: 8px 12px 8px 11px;
+    gap: 7px;
+  }
+  .hero__line--name {
+    font-size: clamp(4.6rem, 24vw, 7rem);
+  }
+  .hero__line--sub {
+    font-size: clamp(1.7rem, 7.8vw, 2.35rem);
+  }
+  .hero__lede {
+    font-size: 1rem;
+    line-height: 1.62;
+  }
+  .hero__actions {
+    gap: 9px;
+  }
+  .hero__actions .btn {
+    min-height: 50px;
+    font-size: 0.92rem;
+  }
+  .hero__stats {
+    row-gap: 16px;
+  }
+  .hero-stat dt {
+    font-size: 0.72rem;
+  }
+  .hero__snapshot {
+    font-size: 0.68rem;
+    letter-spacing: 0.07em;
+    line-height: 1.5;
+  }
+
+  /* Stage becomes a column: the Now card sets the width, the mini phone and
+     the screen switcher sit underneath instead of competing for the gutter. */
+  .hero-stage {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 20px 14px;
+    width: 100%;
+    max-width: 440px;
+    height: auto;
+    padding-top: 2px;
+  }
+  .hero-stage__watermark {
+    display: none;
+  }
+  .hero-stage__aura {
+    inset: 0 -14% 10% -14%;
+    opacity: 0.55;
+  }
+  .hero-stage__ring--a {
+    width: 280px;
+    height: 280px;
+    top: 4px;
+    right: -96px;
+  }
+  .hero-stage__ring--b {
+    display: none;
+  }
+  .hero-stage__tilt {
+    display: contents;
+  }
+
+  .hero-now {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    justify-self: center;
+    position: relative;
+    left: auto;
+    right: auto;
+    top: auto;
+    width: 100%;
+    max-width: 420px;
+    padding: 18px 16px;
+    border-radius: 26px;
+  }
+  .hero-now__top {
+    gap: 8px;
+  }
+  .hero-now__top .mini-kicker {
+    font-size: 0.64rem;
+    letter-spacing: 0.12em;
+  }
+  .hero-now__status {
+    gap: 6px;
+    font-size: 0.625rem;
+    letter-spacing: 0.07em;
+  }
+  .hero-now__status .pulse-dot {
+    width: 6px;
+    height: 6px;
+  }
+  .hero-now__app {
+    align-items: flex-start;
+    gap: 12px;
+    margin-top: 16px;
+  }
+  .hero-now__icon-wrap {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+  }
+  .hero-now__icon-wrap img {
+    width: 45px;
+    height: 45px;
+    border-radius: 12px;
+  }
+  .hero-now__name {
+    font-size: 1.45rem;
+  }
+  .hero-now__name span {
+    font-size: 0.64rem;
+  }
+  .hero-now__sub {
+    margin-top: 5px;
+    font-size: 0.625rem;
+    letter-spacing: 0.035em;
+    line-height: 1.45;
+    white-space: normal;
+  }
+  .hero-now__line {
+    margin-top: 14px;
+    font-size: 0.88rem;
+    line-height: 1.55;
+  }
+  .hero-now__facts {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 14px;
+    padding-top: 12px;
+  }
+  .hero-now__facts dt {
+    font-size: 0.625rem;
+    letter-spacing: 0.03em;
+    line-height: 1.35;
+  }
+  .hero-now__facts dd {
+    font-size: 0.88rem;
+    letter-spacing: -0.03em;
+  }
+  .hero-now__actions {
+    gap: 8px;
+    margin-top: 14px;
+  }
+  .hero-now__actions .btn {
+    min-height: 44px;
+    padding: 0 14px;
+    font-size: 0.84rem;
+  }
+
+  .hero-mini {
+    grid-column: 1;
+    grid-row: 2;
+    justify-self: end;
+    position: relative;
+    right: auto;
+    top: auto;
+    bottom: auto;
+    flex: none;
+    width: clamp(112px, 34vw, 136px);
+  }
+  .hero-mini__phone {
+    padding: 4px;
+    border-radius: 24px;
+  }
+  .hero-mini__screen {
+    border-radius: 20px;
+  }
+  .hero-mini__glare {
+    border-radius: 20px;
+  }
+  .hero-mini__island {
+    top: 10px;
+    height: 9px;
+  }
+  .hero-mini__meta {
+    gap: 3px;
+    margin-top: 9px;
+  }
+  .hero-mini__meta strong {
+    font-size: 0.86rem;
+  }
+  .hero-mini__meta span {
+    font-size: 0.625rem;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+  }
+
+  .hero-controls {
+    grid-column: 2;
+    grid-row: 2;
+    justify-self: start;
+    position: relative;
+    left: auto;
+    bottom: auto;
+    width: 100%;
+    transform: none;
+  }
+  .hero-screens {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 2px;
+    width: 100%;
+    max-width: 172px;
+    padding: 4px;
+  }
+  .hero-screens button {
+    justify-content: flex-start;
+    height: 44px;
+    padding: 0 12px;
+    gap: 7px;
+    font-size: 0.78rem;
+    transition:
+      color 0.25s ease,
+      transform 0.2s var(--ease-out);
+  }
+  .hero-screens button:active {
+    transform: scale(0.96);
+  }
+
+  /* --- Work --------------------------------------------------------------- */
+  .case-card__index {
+    font-size: 0.64rem;
+    padding-top: 2px;
+  }
+  .case-screens {
+    padding: 12px 0 6px;
+  }
+  .case-phone {
+    width: clamp(92px, 27vw, 150px);
+  }
+  .case-phone--0,
+  .case-phone--2 {
+    margin-top: 16px;
+  }
+  .case-phone--1 {
+    margin: -4px -12px 0;
+  }
+  .case-phone__caption {
+    margin-top: 10px;
+    padding-inline: 2px;
+    white-space: normal;
+  }
+  .case-phone__caption b {
+    font-size: 0.76rem;
+    line-height: 1.2;
+  }
+  .case-phone__caption span {
+    font-size: 0.625rem;
+    letter-spacing: 0.05em;
+    line-height: 1.3;
+  }
+  .case-card__hint {
+    align-items: flex-start;
+    gap: 8px;
+    padding: 9px 13px;
+    border-radius: 16px;
+    font-size: 0.64rem;
+    letter-spacing: 0.05em;
+    line-height: 1.5;
+    text-align: left;
+    white-space: normal;
+  }
+  .case-card__hint-dot {
+    margin-top: 0.4em;
+    flex: none;
+  }
+
+  /* --- Focus -------------------------------------------------------------- */
+  .focus-card__kicker {
+    font-size: 0.64rem;
+  }
+  .focus-card__tags li {
+    font-size: 0.625rem;
+    padding: 5px 9px;
+  }
+
+  /* --- Modules ------------------------------------------------------------ */
+  .tg__handle {
+    margin-top: 0;
+    padding: 10px 2px 8px;
+    margin-left: -2px;
+    min-height: 40px;
+  }
+  .tg-feed__channel,
+  .tg-post__tag {
+    font-size: 0.625rem;
+    letter-spacing: 0.06em;
+  }
+  .tg-feed__foot {
+    font-size: 0.64rem;
+  }
+  .tg-file__text small {
+    font-size: 0.64rem;
+  }
+  .tg-file {
+    min-height: 52px;
+  }
+
+  /* --- Luau --------------------------------------------------------------- */
+  .luau__status {
+    font-size: 0.64rem;
+  }
+  .luau__code {
+    overflow-x: visible;
+    padding: 12px 0 10px;
+    font-size: 0.7rem;
+    line-height: 1.72;
+    -webkit-overflow-scrolling: auto;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .luau__code ol {
+    min-width: 0;
+  }
+  .luau__code li {
+    align-items: baseline;
+    padding: 0 12px 0 10px;
+    white-space: normal;
+  }
+  .luau__ln {
+    width: 18px;
+    margin-right: 8px;
+    font-size: 0.64rem;
+  }
+  .luau__code li code {
+    flex: 1;
+    min-width: 0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .luau__code li.is-active {
+    translate: none;
+  }
+  .luau__file {
+    font-size: 0.64rem;
+    letter-spacing: 0.01em;
+  }
+  .luau__file-path {
+    display: none;
+  }
+  .luau__chip {
+    padding: 3px 6px;
+    font-size: 0.625rem;
+    letter-spacing: 0.06em;
+  }
+  .luau__terminal {
+    flex-wrap: wrap;
+    gap: 3px 5px;
+    padding: 10px 12px;
+    font-size: 0.66rem;
+    line-height: 1.5;
+    white-space: normal;
+  }
+  .luau__caret {
+    display: none;
+  }
+
+  /* --- About / Discord ---------------------------------------------------- */
+  .about__quote cite {
+    font-size: 0.64rem;
+    letter-spacing: 0.09em;
+  }
+  .dcard__banner-top {
+    inset: 10px 10px auto 10px;
+    gap: 6px;
+  }
+  .dcard__banner-tag,
+  .dcard__presence {
+    padding: 5px 8px;
+    font-size: 0.625rem;
+    letter-spacing: 0.06em;
+  }
+  .dcard__dev-badge {
+    padding: 4px 9px;
+    font-size: 0.625rem;
+  }
+  .dcard__typed {
+    max-width: 100%;
+    min-height: 34px;
+    padding: 6px 11px;
+    font-size: 0.68rem;
+    line-height: 1.4;
+    white-space: normal;
+    text-align: center;
+  }
+  .dcard-badge {
+    padding: 6px 9px;
+    font-size: 0.66rem;
+  }
+  .dcard__member {
+    font-size: 0.64rem;
+    letter-spacing: 0.07em;
+  }
+  .dcard__copy-line {
+    font-size: 0.64rem;
+    letter-spacing: 0.06em;
+  }
+
+  /* --- Contact + footer --------------------------------------------------- */
+  .contact__kicker {
+    max-width: 100%;
+    padding: 8px 12px;
+    border-radius: 16px;
+    font-size: 0.625rem;
+    letter-spacing: 0.06em;
+    line-height: 1.5;
+    text-align: left;
+  }
+  .contact-channel {
+    gap: 10px;
+    min-height: 54px;
+    padding: 7px 12px 7px 9px;
+    transition:
+      background-color 0.2s ease,
+      border-color 0.2s ease,
+      transform 0.2s var(--ease-out);
+  }
+  .contact-channel:active {
+    transform: scale(0.98);
+  }
+  .contact-channel__text small {
+    font-size: 0.625rem;
+    letter-spacing: 0.07em;
+  }
+  .contact-channel__text strong {
+    font-size: 0.86rem;
+  }
+  .contact-channel__tag {
+    padding: 4px 7px;
+    font-size: 0.625rem;
+    letter-spacing: 0.06em;
+  }
+  .footer__row {
+    font-size: 0.78rem;
+  }
+  .footer__legal {
+    font-size: 0.68rem;
+    line-height: 1.7;
+  }
+  .footer__top {
+    min-height: 44px;
+    padding: 0 16px;
+    font-size: 0.78rem;
+  }
+
+  /* --- Modal -------------------------------------------------------------- */
+  .modal__bar-label {
+    font-size: 0.66rem;
+  }
+  .modal__close {
+    width: 42px;
+    height: 42px;
+  }
+  .modal__meta dt {
+    font-size: 0.64rem;
+  }
+  .modal__gallery-tabs button {
+    height: 42px;
+  }
+  .modal__tab-index {
+    font-size: 0.64rem;
+  }
+  .modal__gallery-kicker {
+    font-size: 0.66rem;
+  }
+  .modal__section-note {
+    font-size: 0.66rem;
+  }
+  .modal__step-num {
+    font-size: 0.66rem;
+  }
+  .modal__steps code {
+    font-size: 0.72rem;
+  }
+  .modal__req dt {
+    font-size: 0.64rem;
+  }
+
+  /* Touch press feedback where hover used to do the talking */
+  .btn:active {
+    transform: scale(0.97);
+  }
+  .dcard__socials a:active,
+  .dcard__socials button:active,
+  .icon-btn:active {
+    transform: scale(0.94);
+  }
+  .hero-mini__phone:active {
+    transform: scale(0.97);
+  }
+}
+
+@media (max-width: 380px) {
+  .hero-now {
+    padding: 16px 14px;
+    border-radius: 24px;
+  }
+  .hero-now__name {
+    font-size: 1.34rem;
+  }
+  .hero-mini {
+    width: clamp(106px, 33vw, 130px);
+  }
+  .case-phone {
+    width: clamp(88px, 27vw, 150px);
+  }
+  .case-phone--1 {
+    margin-inline: -10px;
+  }
+  .luau__chip {
+    display: none;
+  }
+  .dcard__body {
+    padding-inline: 14px;
+  }
+}
+
+/* ==========================================================================
+   Lite mode: phones and touch-first devices drop the expensive layers.
+   Static backdrop, no live blur, no idle CSS loops, no GPU-only hints.
+   Scroll reveals and screen transitions still run.
+   ========================================================================== */
+
+@media (max-width: 760px), (pointer: coarse) {
+  /* Atmosphere: one static gradient, nothing to repaint */
+  .ambient__parallax,
+  .ambient__motif,
+  .ambient__spot,
+  .ambient__loom,
+  .grain {
+    display: none !important;
+  }
+  .ambient__base {
+    transform: none;
+    will-change: auto;
+  }
+  .ambient__vignette {
+    position: absolute;
+  }
+
+  /* Live blur is the single most expensive effect on mobile GPUs */
+  *,
+  *::before,
+  *::after {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    animation: none !important;
+    will-change: auto !important;
+  }
+
+  /* Decorative blur layers are painted once without the blur pass */
+  .hero-stage__aura,
+  .case-card__stage::before,
+  .focus-card__glow,
+  .dcard__banner-orb,
+  .ambient__base {
+    filter: none !important;
+  }
+
+  /* Gradient headings sit still at a balanced position */
+  .hero__serif,
+  .section-head__title em,
+  .focus__title em,
+  .contact__panel h2 em,
+  .case-card__title,
+  .case-card__title span {
+    background-position: 50% 50% !important;
+    background-size: 100% 100% !important;
+  }
+
+  /* Surfaces that leaned on blur get a slightly denser fill instead */
+  .tg-feed {
+    background: linear-gradient(170deg, oklch(0.22 0.032 282 / 0.96), oklch(0.13 0.02 282 / 0.97));
+  }
+  .case-card {
+    background: linear-gradient(150deg, oklch(0.22 0.035 282 / 0.9), oklch(0.14 0.028 282 / 0.88));
+  }
+  .contact-channel {
+    background: oklch(0.12 0.022 282 / 0.78);
+  }
+  .hero-screens {
+    background: oklch(0.12 0.02 282 / 0.94);
+  }
+  .case-card__hint {
+    background: oklch(0.12 0.024 282 / 0.9);
+  }
+  .dcard__banner-tag,
+  .dcard__presence {
+    background: oklch(0.1 0.02 282 / 0.62);
+  }
+  .btn--glass {
+    background: oklch(1 0 0 / 0.08);
+  }
+  .icon-btn,
+  .modal__close {
+    background: oklch(1 0 0 / 0.08);
+  }
+  .nav-wrap::before {
+    background: linear-gradient(
+      to bottom,
+      oklch(0.105 0.016 282 / 0.97) 0%,
+      oklch(0.105 0.016 282 / 0.82) 46%,
+      transparent 100%
+    );
+  }
+}
+
+/* ==========================================================================
+   Performance mode on desktop
+   Older or low-power PCs (and any machine whose measured frame rate stays
+   low) set html.perf-lite. The desktop layout stays the same; only costly
+   effects stop: static atmosphere, no live blur, no idle loops, no
+   backdrop-filter. Scroll reveals and gallery transitions still run.
+   ========================================================================== */
+
+html.perf-lite .ambient__parallax,
+html.perf-lite .ambient__motif,
+html.perf-lite .ambient__spot,
+html.perf-lite .ambient__loom,
+html.perf-lite .grain {
+  display: none !important;
+}
+html.perf-lite .ambient__base {
+  transform: none;
+  will-change: auto;
+}
+html.perf-lite *,
+html.perf-lite *::before,
+html.perf-lite *::after {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  animation: none !important;
+  will-change: auto !important;
+}
+html.perf-lite .hero-stage__aura,
+html.perf-lite .case-card__stage::before,
+html.perf-lite .focus-card__glow,
+html.perf-lite .dcard__banner-orb {
+  filter: none !important;
+}
+html.perf-lite .hero__serif,
+html.perf-lite .section-head__title em,
+html.perf-lite .focus__title em,
+html.perf-lite .contact__panel h2 em,
+html.perf-lite .case-card__title,
+html.perf-lite .case-card__title span {
+  background-position: 50% 50% !important;
+  background-size: 100% 100% !important;
 }

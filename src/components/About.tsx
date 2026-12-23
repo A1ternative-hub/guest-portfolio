@@ -15,13 +15,13 @@ export function About() {
             'The person',
             <em key="line-2">behind the work.</em>,
           ]}
-          description="One person, end to end — design, code, release notes and the odd 2 a.m. bug hunt."
+          description="I do all of it myself: design, code, release notes and the occasional 2 a.m. bug hunt."
         />
 
         <div className="about__grid">
           <Reveal className="about__card-wrap" y={36}>
             <DiscordCard />
-            <p className="about__card-hint">Pulled live from Discord. Find me as gtsw1 almost anywhere.</p>
+            <p className="about__card-hint">Live Discord profile. Find me as gtsw1 almost anywhere.</p>
           </Reveal>
 
           <div className="about__content">
@@ -36,7 +36,7 @@ export function About() {
             <Reveal delay={0.08}>
               <blockquote className="about__quote">
                 Make it feel alive, then make it feel instant.
-                <cite>— the rule I keep breaking and fixing</cite>
+                <cite>the rule I keep breaking and fixing</cite>
               </blockquote>
             </Reveal>
 
@@ -46,7 +46,7 @@ export function About() {
                   <dt>2024</dt>
                   <dd>
                     <strong>Started writing Luau</strong>
-                    <span>Exploit scripting, still a private craft</span>
+                    <span>Exploit scripting, all of it private</span>
                   </dd>
                 </div>
                 <div>

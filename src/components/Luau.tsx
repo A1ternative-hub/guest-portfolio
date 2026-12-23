@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type PointerEvent, type ReactNode } from '
 import { useInView, useReducedMotion } from 'motion/react'
 import { ArrowUpRight, LockKeyhole } from 'lucide-react'
 import { luau, profile } from '../data/portfolio'
+import { useLiteMode } from '../hooks/useMediaQuery'
 import { Reveal } from './ui/Reveal'
 import { SectionIntro } from './ui/SectionIntro'
 import { Magnetic } from './ui/Magnetic'
@@ -30,6 +31,7 @@ const codeLines: { content: ReactNode }[] = [
 
 export function Luau() {
   const reduce = useReducedMotion()
+  const lite = useLiteMode()
   const editorRef = useRef<HTMLDivElement>(null)
   const inView = useInView(editorRef, { amount: 0.35 })
   const [beat, setBeat] = useState(10)
@@ -37,8 +39,9 @@ export function Luau() {
 
   // The highlight walks down the function like a reader following the code.
   // It pauses while the pointer is inside the editor, so hovering takes over.
+  // Touch devices keep the first highlighted line still.
   useEffect(() => {
-    if (reduce || hovering || !inView) return
+    if (reduce || lite || hovering || !inView) return
     const timer = window.setInterval(() => {
       setBeat((current) => {
         const position = BEATS.indexOf(current)
@@ -46,10 +49,10 @@ export function Luau() {
       })
     }, 1700)
     return () => window.clearInterval(timer)
-  }, [reduce, hovering, inView])
+  }, [reduce, lite, hovering, inView])
 
   const onEditorMove = (event: PointerEvent<HTMLDivElement>) => {
-    if (reduce || event.pointerType !== 'mouse') return
+    if (reduce || lite || event.pointerType !== 'mouse') return
     const rect = event.currentTarget.getBoundingClientRect()
     event.currentTarget.style.setProperty('--mx', `${event.clientX - rect.left}px`)
     event.currentTarget.style.setProperty('--my', `${event.clientY - rect.top}px`)
@@ -66,7 +69,7 @@ export function Luau() {
             'Off the clock,',
             <em key="line-2">I write Luau.</em>,
           ]}
-          description="I’ve been writing Luau exploit scripts since 2024 — a different runtime, different problems, and the same instinct for tools that answer instantly."
+          description="I’ve been writing Luau exploit scripts since 2024. It runs on a different runtime and brings different problems, but I still care about tools that respond instantly."
         />
 
         <div className="luau__layout">
@@ -81,7 +84,7 @@ export function Luau() {
             <div className="luau__actions">
               <Magnetic>
                 <a className="btn btn--primary" href={profile.github.url} target="_blank" rel="noopener noreferrer">
-                  Watch GitHub for drops
+                  Find me on GitHub
                   <ArrowUpRight size={17} strokeWidth={2.2} />
                 </a>
               </Magnetic>
@@ -104,7 +107,9 @@ export function Luau() {
                   <span />
                   <span />
                 </div>
-                <span className="luau__file">guest / luau / private-preview.luau</span>
+                <span className="luau__file">
+                  <span className="luau__file-path">guest / luau / </span>private-preview.luau
+                </span>
                 <span className="luau__chip">Illustrative</span>
               </div>
 

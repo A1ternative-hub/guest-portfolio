@@ -35,9 +35,7 @@
   padding: 8px 14px 8px 12px;
   border-radius: var(--r-pill);
   border: 1px solid var(--line-2);
-  background: oklch(0.14 0.02 282 / 0.5);
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
+  background: oklch(0.14 0.02 282 / 0.66);
   font-family: var(--font-mono);
   font-size: 0.66rem;
   font-weight: 500;
@@ -88,7 +86,6 @@
 
 .hero__line-inner {
   display: inline-block;
-  will-change: transform;
 }
 
 .hero__dot {
@@ -104,11 +101,10 @@
   line-height: 1;
   letter-spacing: -0.025em;
   background: var(--grad-text);
-  background-size: 220% 100%;
+  background-size: 100% 100%;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  animation: text-shimmer 10s ease-in-out infinite alternate;
 }
 
 .hero__lede {
@@ -240,7 +236,6 @@
     radial-gradient(circle at 34% 36%, color-mix(in oklab, var(--accent-1) 42%, transparent), transparent 58%),
     radial-gradient(circle at 76% 68%, color-mix(in oklab, var(--accent-3) 40%, transparent), transparent 56%),
     radial-gradient(circle at 52% 86%, color-mix(in oklab, var(--accent-2) 22%, transparent), transparent 58%);
-  filter: blur(34px);
   opacity: 0.8;
   pointer-events: none;
   animation: aura-breathe 9s ease-in-out infinite alternate;
@@ -291,7 +286,6 @@
   z-index: 2;
   /* Keep this flat: preserve-3d causes Chromium to drop hover on the card and
      phone while they animate inside the tilted stage. */
-  will-change: transform;
 }
 
 /* --- Now card ------------------------------------------------------------- */
@@ -617,9 +611,7 @@
   padding: 5px;
   border-radius: var(--r-pill);
   border: 1px solid var(--line);
-  background: oklch(0.12 0.02 282 / 0.72);
-  -webkit-backdrop-filter: blur(16px);
-  backdrop-filter: blur(16px);
+  background: oklch(0.12 0.02 282 / 0.88);
   box-shadow:
     0 10px 26px oklch(0.04 0.02 282 / 0.35),
     inset 0 1px 0 oklch(1 0 0 / 0.08);
@@ -693,7 +685,6 @@
   display: flex;
   width: max-content;
   animation: marquee 34s linear infinite;
-  will-change: transform;
 }
 .marquee:hover .marquee__track {
   animation-play-state: paused;

@@ -160,7 +160,7 @@ export function CaseStudyModal({ open, initialShot, onClose }: CaseStudyModalPro
                 <div>
                   <span className="mini-kicker">LSPosed module · Released Nov 2026</span>
                   <h2 id="case-title">
-                    Samsung’s quick panel, <em>poured into glass.</em>
+                    Samsung’s quick panel, <em>rebuilt in glass.</em>
                   </h2>
                 </div>
                 <div className="modal__intro-copy">
@@ -171,7 +171,7 @@ export function CaseStudyModal({ open, initialShot, onClose }: CaseStudyModalPro
                   </p>
                   <p>
                     I started it because I loved the ColorOS control centre and missed it every time I picked up a
-                    Samsung phone. In twenty days it went from v1.0.0 to v1.4 — adding One UI 8 support, four glass
+                    Samsung phone. In twenty days it went from v1.0.0 to v1.4, adding One UI 8 support, four glass
                     finishes, full layout editing and One UI 9.5.
                   </p>
                 </div>
@@ -291,7 +291,7 @@ export function CaseStudyModal({ open, initialShot, onClose }: CaseStudyModalPro
               <section className="modal__section" aria-labelledby="modal-features-title">
                 <div className="modal__section-head">
                   <span className="mini-kicker">What’s inside</span>
-                  <h3 id="modal-features-title">More than a coat of paint.</h3>
+                  <h3 id="modal-features-title">What ColorCC changes in System UI.</h3>
                 </div>
                 <div className="modal__features">
                   {glassFeatures.map((feature) => (
@@ -311,7 +311,7 @@ export function CaseStudyModal({ open, initialShot, onClose }: CaseStudyModalPro
               <section className="modal__section" aria-labelledby="modal-setup-title">
                 <div className="modal__section-head">
                   <span className="mini-kicker">Before you install</span>
-                  <h3 id="modal-setup-title">Rooted, ready, and a way back.</h3>
+                  <h3 id="modal-setup-title">What you need before installing.</h3>
                 </div>
 
                 <div className="modal__setup">
@@ -341,8 +341,8 @@ export function CaseStudyModal({ open, initialShot, onClose }: CaseStudyModalPro
                     <div className="modal__warn">
                       <ShieldAlert size={18} strokeWidth={2.1} aria-hidden="true" />
                       <p>
-                        <strong>Root required.</strong> ColorCC modifies System UI. Keep a way back — such as your root
-                        manager’s safe mode — before installing any System UI module.
+                        <strong>Root required.</strong> ColorCC modifies System UI. Keep a way back, such as your root
+                        manager’s safe mode, before installing any System UI module.
                       </p>
                     </div>
                     <div className="modal__fineprint">
@@ -407,7 +407,7 @@ export function CaseStudyModal({ open, initialShot, onClose }: CaseStudyModalPro
                 <div>
                   <span className="mini-kicker">Try it on your Galaxy</span>
                   <h3>
-                    ColorCC {latestRelease.version} is <em>ready when you are.</em>
+                    ColorCC {latestRelease.version} is <em>free to download.</em>
                   </h3>
                 </div>
                 <div className="modal__cta-actions">

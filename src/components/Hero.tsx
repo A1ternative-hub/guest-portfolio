@@ -2,9 +2,9 @@ import { useCallback, useEffect, useRef, useState, type PointerEvent } from 'rea
 import {
   AnimatePresence,
   motion,
+  useInView,
   useMotionValue,
   useReducedMotion,
-  useScroll,
   useSpring,
   useTransform,
 } from 'motion/react'
@@ -18,6 +18,7 @@ import {
   totalDownloads,
   type GalleryId,
 } from '../data/portfolio'
+import { useLiteMode } from '../hooks/useMediaQuery'
 import { CountUp } from './ui/CountUp'
 import { Magnetic } from './ui/Magnetic'
 
@@ -29,16 +30,45 @@ interface HeroProps {
 
 export function Hero({ onOpenCase }: HeroProps) {
   const reduce = useReducedMotion()
+  const lite = useLiteMode()
+  const parallax = !reduce && !lite
   const heroRef = useRef<HTMLElement>(null)
   const stageRef = useRef<HTMLDivElement>(null)
   const nowRef = useRef<HTMLElement>(null)
   const [index, setIndex] = useState(0)
   const [paused, setPaused] = useState(false)
+  const heroInView = useInView(heroRef, { amount: 0.05 })
 
-  const { scrollYProgress } = useScroll({ target: heroRef, offset: ['start start', 'end start'] })
-  const copyY = useTransform(scrollYProgress, [0, 1], [0, 56])
-  const stageY = useTransform(scrollYProgress, [0, 1], [0, 84])
-  const watermarkY = useTransform(scrollYProgress, [0, 1], [0, -120])
+  // Scroll-linked drift is desktop/mouse only. Phones skip the listener entirely.
+  const progress = useMotionValue(0)
+  useEffect(() => {
+    if (!parallax) {
+      progress.set(0)
+      return
+    }
+    let frame = 0
+    const update = () => {
+      frame = 0
+      const el = heroRef.current
+      if (!el) return
+      const top = el.getBoundingClientRect().top
+      progress.set(Math.min(1, Math.max(0, -top / Math.max(1, el.offsetHeight))))
+    }
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update)
+    }
+    update()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll)
+    return () => {
+      if (frame) cancelAnimationFrame(frame)
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+    }
+  }, [parallax, progress])
+  const copyY = useTransform(progress, [0, 1], [0, 56])
+  const stageY = useTransform(progress, [0, 1], [0, 84])
+  const watermarkY = useTransform(progress, [0, 1], [0, -120])
 
   const mx = useMotionValue(0)
   const my = useMotionValue(0)
@@ -49,15 +79,16 @@ export function Hero({ onOpenCase }: HeroProps) {
 
   const nextScreen = useCallback(() => setIndex((value) => (value + 1) % gallery.length), [])
 
-  // Gentle auto-cycle so the mini phone shows all three screens. Pauses on hover/focus.
+  // Gentle auto-cycle so the mini phone shows all three screens. Pauses on hover/focus
+  // and whenever the hero has scrolled out of view.
   useEffect(() => {
-    if (reduce || paused) return
+    if (reduce || paused || !heroInView) return
     const timer = window.setInterval(() => setIndex((value) => (value + 1) % gallery.length), 4800)
     return () => window.clearInterval(timer)
-  }, [reduce, paused])
+  }, [reduce, paused, heroInView])
 
   const onStageMove = (event: PointerEvent<HTMLDivElement>) => {
-    if (reduce || event.pointerType !== 'mouse' || !stageRef.current) return
+    if (!parallax || event.pointerType !== 'mouse' || !stageRef.current) return
     const rect = stageRef.current.getBoundingClientRect()
     const nx = Math.max(-1, Math.min(1, ((event.clientX - rect.left) / rect.width - 0.5) * 2))
     const ny = Math.max(-1, Math.min(1, ((event.clientY - rect.top) / rect.height - 0.5) * 2))
@@ -87,7 +118,7 @@ export function Hero({ onOpenCase }: HeroProps) {
   }
 
   const onPhoneMove = (event: PointerEvent<HTMLButtonElement>) => {
-    if (reduce) return
+    if (!parallax || event.pointerType !== 'mouse') return
     const rect = event.currentTarget.getBoundingClientRect()
     const el = event.currentTarget
     el.style.setProperty('--tx', `${(((event.clientX - rect.left) / rect.width) * 100).toFixed(1)}%`)
@@ -97,7 +128,7 @@ export function Hero({ onOpenCase }: HeroProps) {
   return (
     <section ref={heroRef} className="hero" aria-labelledby="hero-title">
       <div className="container hero__grid">
-        <motion.div className="hero__copy" style={reduce ? undefined : { y: copyY }}>
+        <motion.div className="hero__copy" style={parallax ? { y: copyY } : undefined}>
           <motion.p
             className="hero__eyebrow"
             initial={reduce ? false : { opacity: 0, y: 16 }}
@@ -110,7 +141,7 @@ export function Hero({ onOpenCase }: HeroProps) {
             <span className="hero__eyebrow-handle">gtsw1</span>
           </motion.p>
 
-          <h1 id="hero-title" className="hero__title" aria-label="Guest — I build interfaces that feel alive.">
+          <h1 id="hero-title" className="hero__title" aria-label="Guest. I build interfaces that feel alive.">
             <span className="hero__line hero__line--name">
               <motion.span
                 className="hero__line-inner"
@@ -152,8 +183,8 @@ export function Hero({ onOpenCase }: HeroProps) {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: EASE, delay: 0.5 }}
           >
-            LSPosed modules for Samsung phones, Luau in private, and far too much attention to how every tap and frame
-            feels.
+            I build LSPosed modules for Samsung phones and write Luau in private. I also spend way too long on how every
+            tap and frame feels.
           </motion.p>
 
           <motion.div
@@ -211,9 +242,11 @@ export function Hero({ onOpenCase }: HeroProps) {
         <motion.div
           ref={stageRef}
           className="hero-stage"
-          style={reduce ? undefined : { y: stageY }}
+          style={parallax ? { y: stageY } : undefined}
           onPointerMove={onStageMove}
-          onPointerEnter={() => setPaused(true)}
+          onPointerEnter={(event) => {
+            if (event.pointerType === 'mouse') setPaused(true)
+          }}
           onPointerLeave={onStageLeave}
           initial={reduce ? false : { opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -224,26 +257,29 @@ export function Hero({ onOpenCase }: HeroProps) {
           <div className="hero-stage__ring hero-stage__ring--b" aria-hidden="true" />
           <motion.span
             className="hero-stage__watermark"
-            style={reduce ? undefined : { y: watermarkY }}
+            style={parallax ? { y: watermarkY } : undefined}
             aria-hidden="true"
           >
             GUEST
           </motion.span>
 
-          <motion.div className="hero-stage__tilt" style={{ rotateX, rotateY, transformPerspective: 1200 }}>
+          <motion.div
+            className="hero-stage__tilt"
+            style={parallax ? { rotateX, rotateY, transformPerspective: 1200 } : undefined}
+          >
             <motion.article
               ref={nowRef}
               className="hero-now glass-card"
-              initial={reduce ? false : { opacity: 0, y: 40, rotate: -3 }}
-              animate={{ opacity: 1, y: 0, rotate: -1.6 }}
-              whileHover={reduce ? undefined : { y: -6, rotate: -0.6 }}
+              initial={reduce ? false : { opacity: 0, y: 40, rotate: lite ? 0 : -3 }}
+              animate={{ opacity: 1, y: 0, rotate: lite ? 0 : -1.6 }}
+              whileHover={parallax ? { y: -6, rotate: -0.6 } : undefined}
               transition={{ duration: 1.05, ease: EASE, delay: 0.28 }}
             >
               <div className="hero-now__top">
                 <span className="mini-kicker">Now</span>
                 <span className="hero-now__status">
                   <span className="pulse-dot" aria-hidden="true" />
-                  Shipping
+                  Released
                 </span>
               </div>
 
@@ -255,6 +291,7 @@ export function Hero({ onOpenCase }: HeroProps) {
                     width={54}
                     height={54}
                     draggable={false}
+                    decoding="async"
                     aria-hidden="true"
                   />
                 </span>
@@ -262,7 +299,7 @@ export function Hero({ onOpenCase }: HeroProps) {
                   <h2 className="hero-now__name">
                     ColorCC <span>{latestRelease.version}</span>
                   </h2>
-                  <p className="hero-now__sub">LSPosed module · One UI 8 – 9.5</p>
+                  <p className="hero-now__sub">LSPosed module · One UI 8 to 9.5</p>
                 </div>
               </div>
 
@@ -310,8 +347,8 @@ export function Hero({ onOpenCase }: HeroProps) {
 
             <motion.div
               className="hero-mini"
-              initial={reduce ? false : { opacity: 0, y: 44, rotate: 8 }}
-              animate={{ opacity: 1, y: 0, rotate: 4 }}
+              initial={reduce ? false : { opacity: 0, y: 44, rotate: lite ? 5 : 8 }}
+              animate={{ opacity: 1, y: 0, rotate: lite ? 0 : 4 }}
               transition={{ duration: 1.05, ease: EASE, delay: 0.44 }}
             >
               <button

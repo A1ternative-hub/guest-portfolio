@@ -2,6 +2,7 @@ import type { CSSProperties, PointerEvent } from 'react'
 import { motion, useReducedMotion } from 'motion/react'
 import { ArrowRight, Code2, Gauge, Layers, type LucideIcon } from 'lucide-react'
 import { focusAreas } from '../data/portfolio'
+import { useLiteMode } from '../hooks/useMediaQuery'
 import { Reveal } from './ui/Reveal'
 import { SplitLines } from './ui/SplitLines'
 
@@ -17,9 +18,10 @@ const icons: Record<(typeof focusAreas)[number]['id'], LucideIcon> = {
  */
 export function Focus() {
   const reduce = useReducedMotion()
+  const lite = useLiteMode()
 
   const onMove = (event: PointerEvent<HTMLElement>) => {
-    if (reduce || event.pointerType !== 'mouse') return
+    if (reduce || lite || event.pointerType !== 'mouse') return
     const el = event.currentTarget
     const rect = el.getBoundingClientRect()
     el.style.setProperty('--mx', `${event.clientX - rect.left}px`)
@@ -39,14 +41,14 @@ export function Focus() {
           <h2 id="focus-title" className="focus__title">
             <SplitLines
               lines={[
-                'Three lanes.',
-                <em key="line-2">One standard.</em>,
+                'Three areas',
+                <em key="line-2">of work.</em>,
               ]}
             />
           </h2>
           <Reveal delay={0.12} className="focus__desc-wrap">
             <p className="focus__desc">
-              The short version. Each lane has its own chapter further down — take the one you care about.
+              The short version. Each area has its own section further down, so jump to whichever one you care about.
             </p>
           </Reveal>
         </div>
@@ -59,7 +61,7 @@ export function Focus() {
                 <motion.article
                   className={`focus-card glass-card focus-card--${area.id}`}
                   onPointerMove={onMove}
-                  whileHover={reduce ? undefined : { y: -8, rotate: area.tilt }}
+                  whileHover={reduce || lite ? undefined : { y: -8, rotate: area.tilt }}
                   transition={{ type: 'spring', stiffness: 260, damping: 24 }}
                   style={{ '--card-index': index } as CSSProperties}
                 >

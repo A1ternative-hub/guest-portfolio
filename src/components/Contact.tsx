@@ -4,16 +4,19 @@ import { ArrowUpRight, Check, Copy, Send } from 'lucide-react'
 import { GithubIcon as Github } from './ui/GithubIcon'
 import { profile, telegram } from '../data/portfolio'
 import { useCopy } from '../lib/useCopy'
+import { useLiteMode } from '../hooks/useMediaQuery'
 import { Reveal } from './ui/Reveal'
 import { Magnetic } from './ui/Magnetic'
 import { SplitLines } from './ui/SplitLines'
 
 export function Contact() {
   const reduce = useReducedMotion()
+  const lite = useLiteMode()
   const { copied, copy } = useCopy(profile.discord, 2200)
+  const calm = Boolean(reduce) || lite
 
   const onPanelMove = (event: PointerEvent<HTMLElement>) => {
-    if (reduce || event.pointerType !== 'mouse') return
+    if (calm || event.pointerType !== 'mouse') return
     const el = event.currentTarget
     const rect = el.getBoundingClientRect()
     const nx = Math.max(-1, Math.min(1, ((event.clientX - rect.left) / rect.width - 0.5) * 2))
@@ -30,7 +33,7 @@ export function Contact() {
   }
 
   const onMarkMove = (event: PointerEvent<HTMLDivElement>) => {
-    if (reduce || event.pointerType !== 'mouse') return
+    if (calm || event.pointerType !== 'mouse') return
     const rect = event.currentTarget.getBoundingClientRect()
     event.currentTarget.style.setProperty('--fmx', ((event.clientX - rect.left) / rect.width).toFixed(3))
   }
@@ -44,7 +47,11 @@ export function Contact() {
       <section id="contact" className="contact" aria-labelledby="contact-title">
         <div className="container">
           <Reveal y={36}>
-            <div className="contact__panel glass-card" onPointerMove={onPanelMove} onPointerLeave={onPanelLeave}>
+            <div
+              className="contact__panel glass-card"
+              onPointerMove={calm ? undefined : onPanelMove}
+              onPointerLeave={calm ? undefined : onPanelLeave}
+            >
               <div className="contact__glow" aria-hidden="true" />
               <div className="contact__spot" aria-hidden="true" />
               <div className="contact__tiles" aria-hidden="true">
@@ -55,22 +62,22 @@ export function Contact() {
 
               <p className="contact__kicker">
                 <span className="pulse-dot" aria-hidden="true" />
-                <span>No forms. No newsletters. Just pick a channel.</span>
+                <span>Pick whichever channel suits you.</span>
               </p>
               <h2 id="contact-title">
                 <SplitLines
                   className="contact__title"
                   delay={0.1}
                   lines={[
-                    'Let’s make',
+                    'Let’s build',
                     <>
-                      the next thing <em>move.</em>
+                      the next <em>thing.</em>
                     </>,
                   ]}
                 />
               </h2>
               <p className="contact__desc">
-                Bug reports, module ideas, Luau questions or just a hello — every channel below reaches me directly.
+                Bug reports, module ideas, Luau questions or just a hello. Any channel below reaches me directly.
               </p>
 
               <div className="contact__actions">
@@ -138,13 +145,18 @@ export function Contact() {
         <div className="container">
           <div className="footer__row">
             <span>{profile.copyright}</span>
-            <span className="footer__mid">Designed & built by Guest · React, Motion & far too much attention to easing.</span>
+            <span className="footer__mid">Built by Guest with React and Motion. Way too much time went into the easing.</span>
             <a className="footer__top" href="#top">
               Back to top <span aria-hidden="true">↑</span>
             </a>
           </div>
         </div>
-        <div className="footer__mark" aria-hidden="true" onPointerMove={onMarkMove} onPointerLeave={resetMark}>
+        <div
+          className="footer__mark"
+          aria-hidden="true"
+          onPointerMove={calm ? undefined : onMarkMove}
+          onPointerLeave={calm ? undefined : resetMark}
+        >
           <span>GUEST</span>
         </div>
         <div className="container">

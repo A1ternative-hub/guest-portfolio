@@ -3,6 +3,7 @@ import { motion, useReducedMotion } from 'motion/react'
 import { ArrowUpRight, Download } from 'lucide-react'
 import { GithubIcon as Github } from './ui/GithubIcon'
 import { gallery, latestRelease, profile, releases, type GalleryId } from '../data/portfolio'
+import { useLiteMode } from '../hooks/useMediaQuery'
 import { Reveal } from './ui/Reveal'
 import { SectionIntro } from './ui/SectionIntro'
 import { Magnetic } from './ui/Magnetic'
@@ -16,9 +17,11 @@ const rotations = [-6, 0, 6]
 
 export function Work({ onOpenCase }: WorkProps) {
   const reduce = useReducedMotion()
+  const lite = useLiteMode()
+  const calm = reduce || lite
 
   const onCardMove = (event: PointerEvent<HTMLElement>) => {
-    if (reduce || event.pointerType !== 'mouse') return
+    if (calm || event.pointerType !== 'mouse') return
     const el = event.currentTarget
     const rect = el.getBoundingClientRect()
     const nx = Math.max(-1, Math.min(1, ((event.clientX - rect.left) / rect.width - 0.5) * 2))
@@ -43,7 +46,7 @@ export function Work({ onOpenCase }: WorkProps) {
           titleId="work-title"
           lines={[
             'Selected work.',
-            <em key="line-2">Built to be felt.</em>,
+            <em key="line-2">One public project so far.</em>,
           ]}
           description="One public project so far. Open the case study for the build story, the screens, setup notes and every APK since day one."
         />
@@ -56,9 +59,9 @@ export function Work({ onOpenCase }: WorkProps) {
             <div className="case-card__copy">
               <div className="case-card__top">
                 <div className="case-card__app">
-                  <img src="./assets/colorcc/logo.webp" alt="ColorCC app icon" width={56} height={56} />
+                  <img src="./assets/colorcc/logo.webp" alt="ColorCC app icon" width={56} height={56} loading="lazy" decoding="async" />
                   <div>
-                    <span className="case-card__app-name">LSPosed module · by Guest</span>
+                    <span className="case-card__app-name">LSPosed module by Guest</span>
                     <span className="status-pill">
                       <span className="status-pill__dot" aria-hidden="true" />
                       Released
@@ -74,27 +77,27 @@ export function Work({ onOpenCase }: WorkProps) {
               </h3>
 
               <p className="case-card__lede">
-                Samsung’s quick panel, rebuilt around ColorOS 16’s glass language — live blur, real springs and a
-                layout you arrange tile by tile.
+                Samsung’s quick panel, rebuilt around the glass look of ColorOS 16, with live blur, real spring motion
+                and a layout you arrange tile by tile.
               </p>
 
               <ul className="case-card__points">
                 <li>
                   <span className="point-dot" aria-hidden="true" />
                   <p>
-                    <strong>Glass that reacts.</strong> Four finishes, live blur behind the shade.
+                    <strong>Glass that changes with the screen.</strong> Four finishes and live blur behind the shade.
                   </p>
                 </li>
                 <li>
                   <span className="point-dot point-dot--soft" aria-hidden="true" />
                   <p>
-                    <strong>A layout that’s yours.</strong> Drag, resize, hide and recolor anything.
+                    <strong>Arrange the panel your way.</strong> Drag, resize, hide and recolor anything.
                   </p>
                 </li>
                 <li>
                   <span className="point-dot point-dot--bright" aria-hidden="true" />
                   <p>
-                    <strong>Motion with weight.</strong> Per-item springs and a liquid page swipe.
+                    <strong>Springs on every item.</strong> Weighted motion and a liquid page swipe.
                   </p>
                 </li>
               </ul>
@@ -158,11 +161,11 @@ export function Work({ onOpenCase }: WorkProps) {
                     className={`case-phone case-phone--${itemIndex}`}
                     onClick={() => onOpenCase(item.id)}
                     aria-label={`Open the ColorCC case study at ${item.label}`}
-                    initial={reduce ? false : { opacity: 0, y: 56, rotate: rotations[itemIndex] }}
-                    whileInView={{ opacity: 1, y: 0, rotate: rotations[itemIndex] }}
+                    initial={calm ? false : { opacity: 0, y: 56, rotate: rotations[itemIndex] }}
+                    whileInView={{ opacity: 1, y: 0, rotate: calm ? 0 : rotations[itemIndex] }}
                     viewport={{ once: true, amount: 0.25 }}
                     whileHover={
-                      reduce
+                      calm
                         ? undefined
                         : {
                             y: -14,
@@ -174,7 +177,7 @@ export function Work({ onOpenCase }: WorkProps) {
                     transition={{ duration: 0.9, ease: EASE, delay: 0.12 + itemIndex * 0.12 }}
                   >
                     <span className="case-phone__frame">
-                      <img src={item.src} alt={item.alt} width={738} height={1600} draggable={false} loading="lazy" />
+                      <img src={item.src} alt={item.alt} width={738} height={1600} draggable={false} loading="lazy" decoding="async" />
                       <span className="case-phone__glare" aria-hidden="true" />
                     </span>
                     <span className="case-phone__caption">
@@ -186,7 +189,7 @@ export function Work({ onOpenCase }: WorkProps) {
               </div>
               <p className="case-card__hint">
                 <span className="case-card__hint-dot" aria-hidden="true" />
-                Click any screen to open its story
+                Tap any screen to open its story
               </p>
             </div>
           </article>

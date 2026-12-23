@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { useReducedMotion } from 'motion/react'
+import { useLiteMode } from '../hooks/useMediaQuery'
 
 export type Scene = 'hero' | 'focus' | 'work' | 'modules' | 'luau' | 'about' | 'contact'
 
@@ -45,10 +46,13 @@ const STARS = [
 export function Ambient() {
   const ref = useRef<HTMLDivElement>(null)
   const reduce = useReducedMotion()
+  const lite = useLiteMode()
   const [scene, setScene] = useState<Scene>('hero')
 
-  // Which part of the page is on screen?
+  // Which part of the page is on screen? Phones and touch devices keep the
+  // static hero atmosphere, so there is no scroll listener to run there.
   useEffect(() => {
+    if (lite) return
     let frame = 0
     const update = () => {
       frame = 0
@@ -71,12 +75,12 @@ export function Ambient() {
       window.removeEventListener('scroll', onScroll)
       window.removeEventListener('resize', onScroll)
     }
-  }, [])
+  }, [lite])
 
   // Where is the pointer? Smoothly chase it and publish CSS custom properties.
   useEffect(() => {
     const el = ref.current
-    if (!el || reduce) return
+    if (!el || reduce || lite) return
     if (!window.matchMedia('(pointer: fine)').matches) return
 
     let raf = 0
@@ -89,8 +93,6 @@ export function Ambient() {
     const apply = () => {
       el.style.setProperty('--mx', cx.toFixed(4))
       el.style.setProperty('--my', cy.toFixed(4))
-      el.style.setProperty('--px', `${((cx + 1) * 50).toFixed(2)}%`)
-      el.style.setProperty('--py', `${((cy + 1) * 50).toFixed(2)}%`)
       el.style.setProperty('--gx', `${((cx + 1) * 0.5 * window.innerWidth).toFixed(1)}px`)
       el.style.setProperty('--gy', `${((cy + 1) * 0.5 * window.innerHeight).toFixed(1)}px`)
     }
@@ -126,7 +128,16 @@ export function Ambient() {
       window.removeEventListener('pointermove', onMove)
       if (raf) cancelAnimationFrame(raf)
     }
-  }, [reduce])
+  }, [reduce, lite])
+
+  if (lite) {
+    return (
+      <div className="ambient ambient--lite" aria-hidden="true">
+        <div className="ambient__base" />
+        <div className="ambient__vignette" />
+      </div>
+    )
+  }
 
   return (
     <>

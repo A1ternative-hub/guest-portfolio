@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type PointerEvent } from 'react'
 import { motion, useInView, useReducedMotion } from 'motion/react'
 import { ArrowUpRight, Download, FileText, Info, Send } from 'lucide-react'
 import { latestRelease, telegram } from '../data/portfolio'
+import { useLiteMode } from '../hooks/useMediaQuery'
 import { Reveal } from './ui/Reveal'
 import { SectionIntro } from './ui/SectionIntro'
 import { Magnetic } from './ui/Magnetic'
@@ -10,20 +11,22 @@ const EASE = [0.16, 1, 0.3, 1] as const
 
 export function Modules() {
   const reduce = useReducedMotion()
+  const lite = useLiteMode()
   const feedRef = useRef<HTMLDivElement>(null)
   const inView = useInView(feedRef, { amount: 0.3 })
   const [activePost, setActivePost] = useState(0)
   const [paused, setPaused] = useState(false)
 
   // The feed slowly walks through its posts, like a channel you are scrolling. Pauses on hover.
+  // Phones and touch devices keep the first post highlighted without an idle timer.
   useEffect(() => {
-    if (reduce || paused || !inView) return
+    if (reduce || lite || paused || !inView) return
     const timer = window.setInterval(() => setActivePost((value) => (value + 1) % telegram.posts.length), 3200)
     return () => window.clearInterval(timer)
-  }, [reduce, paused, inView])
+  }, [reduce, lite, paused, inView])
 
   const onCardMove = (event: PointerEvent<HTMLElement>) => {
-    if (reduce || event.pointerType !== 'mouse') return
+    if (reduce || lite || event.pointerType !== 'mouse') return
     const el = event.currentTarget
     const rect = el.getBoundingClientRect()
     const nx = Math.max(-1, Math.min(1, ((event.clientX - rect.left) / rect.width - 0.5) * 2))
@@ -47,8 +50,8 @@ export function Modules() {
           kicker="Community"
           titleId="modules-title"
           lines={[
-            'Where I ship',
-            <em key="line-2">in public.</em>,
+            'Where I post',
+            <em key="line-2">work in progress.</em>,
           ]}
           description="My Telegram channel for work in progress: test APKs and first looks, posted before they reach GitHub."
         />
@@ -67,6 +70,8 @@ export function Modules() {
                     alt="Colored Modules Telegram channel avatar"
                     width={84}
                     height={84}
+                    loading="lazy"
+                    decoding="async"
                   />
                   <span className="tg__badge" aria-hidden="true">
                     <Send size={14} fill="currentColor" />
@@ -138,7 +143,8 @@ export function Modules() {
                       whileInView={{ opacity: 1, y: 0 }}
                       viewport={{ once: true, amount: 0.3 }}
                       transition={{ duration: 0.65, delay: 0.12 + index * 0.1, ease: EASE }}
-                      onPointerEnter={() => {
+                      onPointerEnter={(event) => {
+                        if (event.pointerType !== 'mouse') return
                         setPaused(true)
                         setActivePost(index)
                       }}

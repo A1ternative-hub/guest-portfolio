@@ -39,11 +39,10 @@
   font-size: 1.06em;
   letter-spacing: -0.025em;
   background: var(--grad-text);
-  background-size: 220% 100%;
+  background-size: 100% 100%;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  animation: text-shimmer 11s ease-in-out infinite alternate;
 }
 .focus__desc {
   max-width: 29rem;
@@ -79,7 +78,6 @@
   transition:
     border-color 0.3s ease,
     box-shadow 0.45s var(--ease-out);
-  will-change: transform;
 }
 .focus-card::before {
   content: '';
@@ -270,7 +268,6 @@
   aspect-ratio: 1;
   border-radius: 50%;
   background: radial-gradient(circle, color-mix(in oklab, var(--accent-1) 22%, transparent), transparent 66%);
-  filter: blur(14px);
   opacity: 0.6;
   pointer-events: none;
   transition: opacity 0.4s ease;

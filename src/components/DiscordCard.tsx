@@ -1,8 +1,9 @@
-import { useEffect, useState, type CSSProperties, type PointerEvent } from 'react'
-import { useReducedMotion } from 'motion/react'
+import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from 'react'
+import { useInView, useReducedMotion } from 'motion/react'
 import { Activity, Check, Code2, Copy, Layers, Palette, Radio, Send } from 'lucide-react'
 import { GithubIcon as Github } from './ui/GithubIcon'
 import { discordAccount, profile, telegram } from '../data/portfolio'
+import { useLiteMode } from '../hooks/useMediaQuery'
 import { useTypewriter } from '../hooks/useTypewriter'
 import { useCopy } from '../lib/useCopy'
 
@@ -39,12 +40,13 @@ const statusLabels: Record<DiscordStatus, string> = {
 const DISCORD_ID =
   ((import.meta.env.VITE_DISCORD_USER_ID as string | undefined) || discordAccount.id).trim()
 
-/** Live Discord profile (avatar, clan tag, name) from japi.rest. */
-function useDiscordProfile() {
+/** Live Discord profile (avatar, clan tag, name) from japi.rest. Loads only while the card is near the viewport. */
+function useDiscordProfile(enabled: boolean) {
   const [data, setData] = useState<JapiProfile | null>(null)
   const [state, setState] = useState<SyncState>('loading')
 
   useEffect(() => {
+    if (!enabled) return
     if (!DISCORD_ID) {
       setState('fallback')
       return
@@ -53,6 +55,7 @@ function useDiscordProfile() {
     let controller: AbortController | null = null
 
     const load = async () => {
+      if (document.visibilityState !== 'visible') return
       controller?.abort()
       controller = new AbortController()
       const timer = window.setTimeout(() => controller?.abort(), 9000)
@@ -86,17 +89,17 @@ function useDiscordProfile() {
       window.clearInterval(interval)
       controller?.abort()
     }
-  }, [])
+  }, [enabled])
 
   return { data, state }
 }
 
 /** Optional live presence via Lanyard, if the account is in the Lanyard server. */
-function useLanyard() {
+function useLanyard(enabled: boolean) {
   const [presence, setPresence] = useState<LanyardData | null>(null)
 
   useEffect(() => {
-    if (!DISCORD_ID) return
+    if (!enabled || !DISCORD_ID) return
     const controller = new AbortController()
     const timer = window.setTimeout(() => controller.abort(), 6000)
     fetch(`https://api.lanyard.rest/v1/users/${encodeURIComponent(DISCORD_ID)}`, { signal: controller.signal })
@@ -112,7 +115,7 @@ function useLanyard() {
       window.clearTimeout(timer)
       controller.abort()
     }
-  }, [])
+  }, [enabled])
 
   return presence
 }
@@ -130,10 +133,13 @@ function withSize(url: string, size: number) {
 
 export function DiscordCard() {
   const { copied, copy } = useCopy(profile.discord)
-  const presence = useLanyard()
-  const { data, state } = useDiscordProfile()
+  const cardRef = useRef<HTMLElement>(null)
+  const nearView = useInView(cardRef, { margin: '240px 0px 240px 0px' })
+  const presence = useLanyard(nearView)
+  const { data, state } = useDiscordProfile(nearView)
   const reduce = useReducedMotion()
-  const typed = useTypewriter(profile.typewriter, !reduce)
+  const lite = useLiteMode()
+  const typed = useTypewriter(profile.typewriter, !reduce && !lite && nearView)
   const live = state === 'live' && data !== null
 
   const username = (live && data.username?.trim()) || discordAccount.username
@@ -161,12 +167,12 @@ export function DiscordCard() {
 
   const activity = presence
     ? presence.listening_to_spotify && presence.spotify
-      ? `Listening to ${presence.spotify.song} — ${presence.spotify.artist}`
+      ? `Listening to ${presence.spotify.song} by ${presence.spotify.artist}`
       : presence.activities?.find((item) => item.name !== 'Discord' && item.name !== 'Spotify')?.name ?? null
     : null
 
   const onCardMove = (event: PointerEvent<HTMLElement>) => {
-    if (reduce || event.pointerType !== 'mouse') return
+    if (reduce || lite || event.pointerType !== 'mouse') return
     const el = event.currentTarget
     const rect = el.getBoundingClientRect()
     const nx = Math.max(-1, Math.min(1, ((event.clientX - rect.left) / rect.width - 0.5) * 2))
@@ -184,6 +190,7 @@ export function DiscordCard() {
 
   return (
     <article
+      ref={cardRef}
       className="dcard glass-card"
       style={cardStyle}
       aria-label={`Discord profile card for ${displayName} (@${username})`}
@@ -224,6 +231,8 @@ export function DiscordCard() {
             width={112}
             height={112}
             draggable={false}
+            loading="lazy"
+            decoding="async"
             onError={(event) => {
               if (event.currentTarget.src.endsWith(profile.discordAvatar.replace('./', '/'))) return
               event.currentTarget.src = profile.discordAvatar
@@ -245,6 +254,8 @@ export function DiscordCard() {
                   alt=""
                   width={14}
                   height={14}
+                  loading="lazy"
+                  decoding="async"
                   aria-hidden="true"
                   onError={(event) => {
                     event.currentTarget.style.display = 'none'

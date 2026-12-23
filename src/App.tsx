@@ -1,6 +1,6 @@
 import { useCallback, useState } from 'react'
-import { motion, useScroll, useSpring } from 'motion/react'
 import { Ambient } from './components/Ambient'
+import { ScrollProgress } from './components/ScrollProgress'
 import { Nav } from './components/Nav'
 import { SectionRail } from './components/SectionRail'
 import { Hero } from './components/Hero'
@@ -20,9 +20,6 @@ export default function App() {
   const [caseShot, setCaseShot] = useState<GalleryId>('panel')
   const active = useScrollSpy(sectionIds)
 
-  const { scrollYProgress } = useScroll()
-  const progress = useSpring(scrollYProgress, { stiffness: 190, damping: 34, restDelta: 0.001 })
-
   const openCase = useCallback((shot: GalleryId = 'panel') => {
     setCaseShot(shot)
     setCaseOpen(true)
@@ -36,7 +33,7 @@ export default function App() {
         Skip to content
       </a>
       <Ambient />
-      <motion.div className="page-progress" style={{ scaleX: progress }} aria-hidden="true" />
+      <ScrollProgress />
       <Nav active={active} />
       <SectionRail active={active} />
 
