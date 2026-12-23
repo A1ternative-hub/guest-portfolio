@@ -269,10 +269,9 @@
   transform: translate(-50%, -50%);
   border-radius: 50%;
   background:
-    radial-gradient(circle at 34% 34%, color-mix(in oklab, var(--accent-1) 42%, transparent), transparent 58%),
-    radial-gradient(circle at 70% 62%, color-mix(in oklab, var(--accent-3) 44%, transparent), transparent 58%),
-    radial-gradient(circle at 52% 84%, color-mix(in oklab, var(--accent-2) 26%, transparent), transparent 56%);
-  filter: blur(26px);
+    radial-gradient(circle at 34% 34%, color-mix(in oklab, var(--accent-1) 38%, transparent), transparent 64%),
+    radial-gradient(circle at 70% 62%, color-mix(in oklab, var(--accent-3) 40%, transparent), transparent 64%),
+    radial-gradient(circle at 52% 84%, color-mix(in oklab, var(--accent-2) 24%, transparent), transparent 62%);
   opacity: 0.8;
   pointer-events: none;
 }

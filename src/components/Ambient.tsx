@@ -51,8 +51,8 @@ export function Ambient() {
   const still = lite || perf
   const [scene, setScene] = useState<Scene>('hero')
 
-  // Which part of the page is on screen? Phones, touch devices and low-power
-  // machines keep the static hero atmosphere, so there is no scroll listener.
+  // Which part of the page is on screen? Phones and low-power machines keep
+  // the static hero atmosphere, so there is no scroll listener to run there.
   useEffect(() => {
     if (still) return
     let frame = 0
@@ -132,7 +132,9 @@ export function Ambient() {
     }
   }, [reduce, still])
 
-  if (still) {
+  // The low-power desktop view keeps the full markup and only freezes the
+  // ambient layers in CSS, so it never drops down to the phone backdrop.
+  if (lite) {
     return (
       <div className="ambient ambient--lite" aria-hidden="true">
         <div className="ambient__base" />

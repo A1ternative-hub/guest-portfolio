@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { Ambient } from './components/Ambient'
 import { ScrollProgress } from './components/ScrollProgress'
 import { Nav } from './components/Nav'
@@ -26,6 +26,24 @@ export default function App() {
   }, [])
 
   const closeCase = useCallback(() => setCaseOpen(false), [])
+
+  // Sections far outside the viewport pause their CSS loops. This keeps the
+  // idle GPU cost tied to what is actually on screen instead of the whole page.
+  useEffect(() => {
+    if (typeof IntersectionObserver === 'undefined') return
+    const targets = document.querySelectorAll('main > section, main > .marquee')
+    if (!targets.length) return
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          entry.target.classList.toggle('is-offscreen', !entry.isIntersecting)
+        }
+      },
+      { rootMargin: '180px 0px' },
+    )
+    targets.forEach((el) => observer.observe(el))
+    return () => observer.disconnect()
+  }, [])
 
   return (
     <>

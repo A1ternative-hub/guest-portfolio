@@ -2,11 +2,14 @@ import { useEffect, useState, useSyncExternalStore } from 'react'
 
 /**
  * Phones and touch-first devices. These get the lighter visual effects:
- * a static backdrop, no backdrop-filter blur, no GPU filter layers and no
- * painted text shimmer. Foreground motion still runs. Keep this string in
- * sync with the media queries at the bottom of styles/responsive.css.
+ * a static backdrop, no backdrop-filter blur and no painted text shimmer.
+ * Foreground motion still runs. The width caps matter: a desktop browser on
+ * a touchscreen or with a faked pointer profile must not drop into the phone
+ * layout. Keep this string in sync with the media queries at the bottom of
+ * styles/responsive.css.
  */
-export const LITE_MEDIA_QUERY = '(max-width: 760px), (pointer: coarse)'
+export const LITE_MEDIA_QUERY =
+  '(max-width: 760px), (hover: none) and (pointer: coarse) and (max-width: 960px)'
 
 const PERF_STORAGE_KEY = 'guest-perf-lite'
 
@@ -153,12 +156,12 @@ export function useMediaQuery(query: string) {
 
 /**
  * Frame-pacing check for desktops that still crawl under the full atmosphere.
- * It waits for the page to settle after load, then watches a few 1.5 second
- * windows (once at rest and again while scrolling). Two low windows in a row,
- * under 30 fps each, switch the background to its static version for the
- * session. Foreground motion (reveals, phone hover, gallery, shimmer) keeps
- * running. A single load hitch is never enough, and the sampler removes its
- * own listeners as soon as it has its answer.
+ * It waits for the page to settle after load, then watches a few 1.2 second
+ * windows (once at rest, once more after the first scroll). Two low windows in
+ * a row, each under 24 fps, freeze the background animation for the session.
+ * The threshold is deliberately low: a brief hitch, a slow scroll reveal or a
+ * browser that reports a coarse pointer should never trigger it. Foreground
+ * motion (reveals, phone hover, gallery, shimmer) keeps running either way.
  */
 export function watchFrameHealth() {
   if (!isBrowser() || isPerformanceMode() || isLiteMode() || typeof window.requestAnimationFrame !== 'function') {
@@ -168,14 +171,14 @@ export function watchFrameHealth() {
     typeof window.matchMedia === 'function' ? window.matchMedia('(prefers-reduced-motion: reduce)') : null
   if (reduceMql?.matches) return () => {}
 
-  const WINDOW_MS = 1500
-  const MIN_FPS = 30
+  const WINDOW_MS = 1200
+  const MIN_FPS = 24
   const SLOW_WINDOWS_TO_SWITCH = 2
-  const WINDOWS_PER_BATCH = 5
-  const MAX_BATCHES = 3
+  const WINDOWS_PER_BATCH = 4
+  const MAX_BATCHES = 2
   const SETTLE_MS = 1800
-  const SCROLL_DELAY_MS = 500
-  const RECHECK_GAP_MS = 20000
+  const SCROLL_DELAY_MS = 600
+  const RECHECK_GAP_MS = 25000
 
   let stopped = false
   let sampling = false

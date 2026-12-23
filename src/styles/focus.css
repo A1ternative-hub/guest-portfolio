@@ -44,6 +44,7 @@
   background-clip: text;
   color: transparent;
   animation: text-shimmer 11s ease-in-out infinite alternate;
+  animation-timing-function: steps(132, end);
 }
 .focus__desc {
   max-width: 29rem;
@@ -268,8 +269,7 @@
   width: 68%;
   aspect-ratio: 1;
   border-radius: 50%;
-  background: radial-gradient(circle, color-mix(in oklab, var(--accent-1) 22%, transparent), transparent 66%);
-  filter: blur(14px);
+  background: radial-gradient(circle, color-mix(in oklab, var(--accent-1) 22%, transparent), transparent 72%);
   opacity: 0.6;
   pointer-events: none;
   transition: opacity 0.4s ease;
