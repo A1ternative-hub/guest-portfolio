@@ -10,10 +10,10 @@ import './styles/hero.css'
 import './styles/sections.css'
 import './styles/modal.css'
 import './styles/responsive.css'
-import { initLiteMode, watchFrameHealth } from './hooks/useMediaQuery'
+import { initPerformanceMode, watchFrameHealth } from './hooks/useMediaQuery'
 import App from './App'
 
-initLiteMode()
+initPerformanceMode()
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <App />

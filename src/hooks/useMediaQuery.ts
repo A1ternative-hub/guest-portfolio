@@ -3,22 +3,23 @@ import { useEffect, useState, useSyncExternalStore } from 'react'
 /**
  * Phones and touch-first devices. These get the lighter visual effects:
  * a static backdrop, no backdrop-filter blur, no GPU filter layers and no
- * idle decorative loops. Keep this string in sync with the media queries
- * at the bottom of styles/responsive.css.
+ * painted text shimmer. Foreground motion still runs. Keep this string in
+ * sync with the media queries at the bottom of styles/responsive.css.
  */
 export const LITE_MEDIA_QUERY = '(max-width: 760px), (pointer: coarse)'
 
 const PERF_STORAGE_KEY = 'guest-perf-lite'
 
-type NavigatorWithHints = Navigator & {
-  deviceMemory?: number
+type NavigatorWithConnection = Navigator & {
   connection?: { saveData?: boolean }
 }
 
 let forcedPerf = false
+let cachedPerf: boolean | null = null
 let cachedLite: boolean | null = null
 let mqlBound = false
-const listeners = new Set<() => void>()
+const perfListeners = new Set<() => void>()
+const liteListeners = new Set<() => void>()
 
 function isBrowser() {
   return typeof window !== 'undefined' && typeof document !== 'undefined'
@@ -33,40 +34,44 @@ function readStoredPerf() {
   }
 }
 
-/** Hardware hints that older or budget machines report. */
-function hardwareLooksWeak() {
+/**
+ * Low-power desktop mode is either measured or an explicit choice. Core count
+ * and memory size are not used as guesses: plenty of four-thread or 4 GB
+ * machines run the full motion fine, and switching them to a static page made
+ * the whole site feel dead. Data Saver is an explicit request for less.
+ */
+function computePerf() {
   if (!isBrowser()) return false
-  const nav = navigator as NavigatorWithHints
-  if (nav.connection?.saveData) return true
-  if (typeof nav.deviceMemory === 'number' && nav.deviceMemory > 0 && nav.deviceMemory <= 4) return true
-  if (typeof nav.hardwareConcurrency === 'number' && nav.hardwareConcurrency > 0 && nav.hardwareConcurrency <= 4) {
-    return true
-  }
-  return false
+  if (forcedPerf || readStoredPerf()) return true
+  return Boolean((navigator as NavigatorWithConnection).connection?.saveData)
 }
 
 function computeLite() {
   if (!isBrowser()) return false
-  if (forcedPerf || readStoredPerf() || hardwareLooksWeak()) return true
   return typeof window.matchMedia === 'function' && window.matchMedia(LITE_MEDIA_QUERY).matches
 }
 
-function syncRootClass(lite: boolean) {
+function syncRootClass(perf: boolean) {
   if (!isBrowser()) return
-  document.documentElement.classList.toggle('perf-lite', lite)
+  document.documentElement.classList.toggle('perf-lite', perf)
 }
 
-function emit() {
+function emitPerf() {
+  cachedPerf = computePerf()
+  syncRootClass(cachedPerf)
+  for (const listener of perfListeners) listener()
+}
+
+function emitLite() {
   cachedLite = computeLite()
-  syncRootClass(cachedLite)
-  for (const listener of listeners) listener()
+  for (const listener of liteListeners) listener()
 }
 
 function ensureMediaListener() {
   if (mqlBound || !isBrowser() || typeof window.matchMedia !== 'function') return
   mqlBound = true
   const mql = window.matchMedia(LITE_MEDIA_QUERY)
-  const onChange = () => emit()
+  const onChange = () => emitLite()
   if (typeof mql.addEventListener === 'function') mql.addEventListener('change', onChange)
   else if (typeof mql.addListener === 'function') mql.addListener(onChange)
 }
@@ -76,14 +81,20 @@ export function isLiteMode() {
   return cachedLite
 }
 
-/** Call once before the first render so weak machines never paint the heavy layers. */
-export function initLiteMode() {
+export function isPerformanceMode() {
+  if (cachedPerf === null) cachedPerf = computePerf()
+  return cachedPerf
+}
+
+/** Call once before the first render so low-power machines never paint the heavy layers. */
+export function initPerformanceMode() {
+  cachedPerf = computePerf()
   cachedLite = computeLite()
-  syncRootClass(cachedLite)
+  syncRootClass(cachedPerf)
   ensureMediaListener()
 }
 
-/** Switch this tab to the calm, static rendering once and remember it for the session. */
+/** Switch this tab to the lighter atmosphere once and remember it for the session. */
 export function enablePerformanceMode() {
   if (forcedPerf) return
   forcedPerf = true
@@ -92,19 +103,30 @@ export function enablePerformanceMode() {
   } catch {
     /* private mode: the switch still lasts for this page view */
   }
-  emit()
+  emitPerf()
 }
 
-function subscribe(listener: () => void) {
+function subscribeLite(listener: () => void) {
   ensureMediaListener()
-  listeners.add(listener)
+  liteListeners.add(listener)
   return () => {
-    listeners.delete(listener)
+    liteListeners.delete(listener)
+  }
+}
+
+function subscribePerf(listener: () => void) {
+  perfListeners.add(listener)
+  return () => {
+    perfListeners.delete(listener)
   }
 }
 
 export function useLiteMode() {
-  return useSyncExternalStore(subscribe, isLiteMode, () => false)
+  return useSyncExternalStore(subscribeLite, isLiteMode, () => false)
+}
+
+export function usePerformanceMode() {
+  return useSyncExternalStore(subscribePerf, isPerformanceMode, () => false)
 }
 
 export function useMediaQuery(query: string) {
@@ -130,15 +152,16 @@ export function useMediaQuery(query: string) {
 }
 
 /**
- * Frame-pacing check for desktops that report decent hardware but still crawl
- * under the ambient scene or a weak GPU. It waits for the page to settle after
- * load, then watches a few 1.5 second windows (once at rest and again while
- * scrolling). Two low windows in a row, under 30 fps each, flip the page to
- * performance mode for the session. A single load hitch is never enough, and
- * the sampler removes its own listeners as soon as it has its answer.
+ * Frame-pacing check for desktops that still crawl under the full atmosphere.
+ * It waits for the page to settle after load, then watches a few 1.5 second
+ * windows (once at rest and again while scrolling). Two low windows in a row,
+ * under 30 fps each, switch the background to its static version for the
+ * session. Foreground motion (reveals, phone hover, gallery, shimmer) keeps
+ * running. A single load hitch is never enough, and the sampler removes its
+ * own listeners as soon as it has its answer.
  */
 export function watchFrameHealth() {
-  if (!isBrowser() || isLiteMode() || typeof window.requestAnimationFrame !== 'function') {
+  if (!isBrowser() || isPerformanceMode() || isLiteMode() || typeof window.requestAnimationFrame !== 'function') {
     return () => {}
   }
   const reduceMql =

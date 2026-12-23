@@ -1322,8 +1322,9 @@
 
 /* ==========================================================================
    Lite mode: phones and touch-first devices drop the expensive layers.
-   Static backdrop, no live blur, no idle CSS loops, no GPU-only hints.
-   Scroll reveals and screen transitions still run.
+   Static backdrop, no live blur, no filtered glows, no painted text shimmer,
+   no GPU-only hints. Reveals, phones, marquee and other composited loops
+   still run.
    ========================================================================== */
 
 @media (max-width: 760px), (pointer: coarse) {
@@ -1343,13 +1344,14 @@
     position: absolute;
   }
 
-  /* Live blur is the single most expensive effect on mobile GPUs */
+  /* Live blur is the single most expensive effect on mobile GPUs. The idle
+     loops that stay are small transforms; only the painted heading shimmer
+     and the heavy blurred layers sit still. */
   *,
   *::before,
   *::after {
     -webkit-backdrop-filter: none !important;
     backdrop-filter: none !important;
-    animation: none !important;
     will-change: auto !important;
   }
 
@@ -1369,6 +1371,7 @@
   .contact__panel h2 em,
   .case-card__title,
   .case-card__title span {
+    animation: none !important;
     background-position: 50% 50% !important;
     background-size: 100% 100% !important;
   }
@@ -1412,10 +1415,11 @@
 
 /* ==========================================================================
    Performance mode on desktop
-   Older or low-power PCs (and any machine whose measured frame rate stays
-   low) set html.perf-lite. The desktop layout stays the same; only costly
-   effects stop: static atmosphere, no live blur, no idle loops, no
-   backdrop-filter. Scroll reveals and gallery transitions still run.
+   Only switched on when the frame-rate check measures a genuinely slow
+   machine (or the browser asks for reduced data). The desktop layout and all
+   foreground motion stay: scroll reveals, phone hover, gallery transitions,
+   text shimmer and card tilt keep running. What stops is the continuously
+   animated atmosphere and the soft blur passes inside it.
    ========================================================================== */
 
 html.perf-lite .ambient__parallax,
@@ -1427,28 +1431,16 @@ html.perf-lite .grain {
 }
 html.perf-lite .ambient__base {
   transform: none;
-  will-change: auto;
 }
 html.perf-lite *,
 html.perf-lite *::before,
 html.perf-lite *::after {
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
-  animation: none !important;
-  will-change: auto !important;
 }
 html.perf-lite .hero-stage__aura,
 html.perf-lite .case-card__stage::before,
 html.perf-lite .focus-card__glow,
 html.perf-lite .dcard__banner-orb {
   filter: none !important;
-}
-html.perf-lite .hero__serif,
-html.perf-lite .section-head__title em,
-html.perf-lite .focus__title em,
-html.perf-lite .contact__panel h2 em,
-html.perf-lite .case-card__title,
-html.perf-lite .case-card__title span {
-  background-position: 50% 50% !important;
-  background-size: 100% 100% !important;
 }

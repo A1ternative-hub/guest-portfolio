@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { useReducedMotion } from 'motion/react'
-import { useLiteMode } from '../hooks/useMediaQuery'
+import { useLiteMode, usePerformanceMode } from '../hooks/useMediaQuery'
 
 export type Scene = 'hero' | 'focus' | 'work' | 'modules' | 'luau' | 'about' | 'contact'
 
@@ -47,12 +47,14 @@ export function Ambient() {
   const ref = useRef<HTMLDivElement>(null)
   const reduce = useReducedMotion()
   const lite = useLiteMode()
+  const perf = usePerformanceMode()
+  const still = lite || perf
   const [scene, setScene] = useState<Scene>('hero')
 
-  // Which part of the page is on screen? Phones and touch devices keep the
-  // static hero atmosphere, so there is no scroll listener to run there.
+  // Which part of the page is on screen? Phones, touch devices and low-power
+  // machines keep the static hero atmosphere, so there is no scroll listener.
   useEffect(() => {
-    if (lite) return
+    if (still) return
     let frame = 0
     const update = () => {
       frame = 0
@@ -75,12 +77,12 @@ export function Ambient() {
       window.removeEventListener('scroll', onScroll)
       window.removeEventListener('resize', onScroll)
     }
-  }, [lite])
+  }, [still])
 
   // Where is the pointer? Smoothly chase it and publish CSS custom properties.
   useEffect(() => {
     const el = ref.current
-    if (!el || reduce || lite) return
+    if (!el || reduce || still) return
     if (!window.matchMedia('(pointer: fine)').matches) return
 
     let raf = 0
@@ -128,9 +130,9 @@ export function Ambient() {
       window.removeEventListener('pointermove', onMove)
       if (raf) cancelAnimationFrame(raf)
     }
-  }, [reduce, lite])
+  }, [reduce, still])
 
-  if (lite) {
+  if (still) {
     return (
       <div className="ambient ambient--lite" aria-hidden="true">
         <div className="ambient__base" />

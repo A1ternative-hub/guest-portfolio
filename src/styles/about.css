@@ -112,6 +112,7 @@
   left: -34px;
   top: -72px;
   background: radial-gradient(circle at 42% 42%, color-mix(in oklab, var(--accent-1) 78%, white), transparent 68%);
+  filter: blur(4px);
   animation: float-y 8s ease-in-out infinite;
 }
 .dcard__banner-orb--b {
@@ -120,6 +121,7 @@
   right: -48px;
   top: -78px;
   background: radial-gradient(circle at 50% 50%, color-mix(in oklab, var(--accent-2) 62%, white), transparent 66%);
+  filter: blur(5px);
   opacity: 0.85;
   animation: float-y 10s ease-in-out -3s infinite;
 }
@@ -129,6 +131,7 @@
   left: 34%;
   bottom: -104px;
   background: radial-gradient(circle at 50% 50%, color-mix(in oklab, var(--accent-4) 66%, white), transparent 66%);
+  filter: blur(5px);
   animation: float-y 12s ease-in-out -6s infinite;
 }
 .dcard__banner-grid {

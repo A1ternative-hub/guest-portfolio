@@ -161,11 +161,11 @@ export function Work({ onOpenCase }: WorkProps) {
                     className={`case-phone case-phone--${itemIndex}`}
                     onClick={() => onOpenCase(item.id)}
                     aria-label={`Open the ColorCC case study at ${item.label}`}
-                    initial={calm ? false : { opacity: 0, y: 56, rotate: rotations[itemIndex] }}
-                    whileInView={{ opacity: 1, y: 0, rotate: calm ? 0 : rotations[itemIndex] }}
+                    initial={reduce ? false : { opacity: 0, y: 56, rotate: lite ? 0 : rotations[itemIndex] }}
+                    whileInView={{ opacity: 1, y: 0, rotate: lite ? 0 : rotations[itemIndex] }}
                     viewport={{ once: true, amount: 0.25 }}
                     whileHover={
-                      calm
+                      reduce
                         ? undefined
                         : {
                             y: -14,
